@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>∫ 積分パズル</title>
+<style>
+:root{--bg:#eaeff7;--bg2:#f8faff;--cd:#fff;--fg:#1d2433;--mu:#7b8294;--ac:#1c7ed6;--ky:#e9ecf4;--kf:#d3d8e6;--ok:#2b9348;--ng:#d62839;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e111a;--bg2:#1a1f33;--cd:#1a2030;--fg:#eef1fa;--mu:#8089a1;--ky:#2a3148;--kf:#3a4260}}
+:root[data-theme="dark"]{--bg:#0e111a;--bg2:#1a1f33;--cd:#1a2030;--fg:#eef1fa;--mu:#8089a1;--ky:#2a3148;--kf:#3a4260}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 20% 0%,var(--bg2),var(--bg));color:var(--fg);font:16px/1.35 -apple-system,"Hiragino Sans",sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation;overflow:hidden}
+button{font-family:inherit;color:inherit}
+.hide{display:none!important}
+.card{background:var(--cd);border-radius:18px;box-shadow:0 3px 12px #0002;padding:10px 14px;min-width:0}
+.m,.m *,#A,#S,#pm{font-family:"STIX Two Math","Times New Roman","Hiragino Mincho ProN",serif}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-size:16px;font-weight:700;background:var(--ky)}.btn:active{transform:scale(.95)}
+/* home */
+#home{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;overflow:auto}
+.big{font:300 min(34vh,300px)/1 "Times New Roman",serif;color:var(--ac);opacity:.14;position:absolute;left:5vw;top:2vh;pointer-events:none}
+#home h1{font-size:clamp(40px,8vh,72px);margin:0;letter-spacing:.08em;position:relative}#home h1 span{color:var(--ac)}
+#home p{margin:0;color:var(--mu);letter-spacing:.2em;position:relative}
+.menu{display:flex;flex-direction:column;gap:12px;width:min(560px,90vw);position:relative}
+.mb{border:0;border-radius:18px;padding:18px 22px;text-align:left;background:var(--cd);box-shadow:0 3px 12px #0002;font-size:20px}
+.mb span{display:block;font-size:14px;color:var(--mu);margin-top:2px}.mb.pri{background:var(--ac);color:#fff}.mb.pri span{color:#fffc}.mb:active{transform:scale(.97)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chip{border:0;border-radius:20px;padding:12px 16px;background:var(--ky);font-size:18px;font-weight:700}.chip.on{background:var(--ac);color:#fff}.chip i{font-style:normal;color:var(--ac)}.chip.on i{color:#fff}
+/* game */
+#game{height:100%;box-sizing:border-box;padding:8px 10px;display:grid;grid-template-rows:auto minmax(0,1fr) clamp(200px,36%,310px);gap:8px;overflow:hidden}
+#hd{display:flex;align-items:center;gap:10px}#hd .t{flex:1;font-weight:700}#hd .s{color:var(--mu);font-size:15px}#hd .s b{color:var(--fg);font-size:20px}
+#dots{display:flex;gap:4px;margin-left:8px}#dots i{width:10px;height:10px;border-radius:50%;background:var(--ky)}#dots i.d{background:var(--ac)}#dots i.c{background:var(--ok)}
+#mn{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px;min-height:0}
+#L,#Rt{display:flex;flex-direction:column;gap:8px;min-height:0}
+#prob{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;overflow:auto}
+#stars{color:var(--ac);font-size:24px;letter-spacing:3px;text-shadow:0 0 12px color-mix(in srgb,var(--ac) 50%,transparent)}#stars small{color:var(--mu);font-size:14px;letter-spacing:0;margin-left:8px;text-shadow:none}
+#pm{font-size:clamp(30px,6vh,58px);padding:6px 0;overflow-x:auto}
+.is{font-size:1.7em;vertical-align:-.12em;margin-right:.1em;font-weight:300}
+#ab{display:flex;align-items:center;gap:10px;flex:none;max-height:30vh}#A{flex:1;font-size:34px;min-height:1.7em;max-height:24vh;border-radius:10px;background:var(--ky);padding:4px 12px;overflow:auto;white-space:nowrap}
+#go{background:var(--ac);color:#fff;font-size:22px;padding:16px 24px}
+.lb{color:var(--mu);font-size:15px;white-space:nowrap}
+#hb{display:flex;gap:6px}#ht{font-size:15px;max-height:12vh;overflow:auto;margin-top:6px}#ht b{color:var(--ac)}
+#sc{flex:1;display:flex;flex-direction:column;min-height:0}#S{flex:1;overflow:auto;font-size:28px;padding-bottom:20px}
+.foc{outline:3px solid var(--ac);outline-offset:-3px}
+.row{padding:4px 8px;border-radius:8px;min-height:1.5em}.row.on{background:var(--ky)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em}
+.nu{border-bottom:.07em solid currentColor;padding:0 .2em .04em}.de{padding:.04em .2em 0}
+.su{font-size:.7em;vertical-align:.65em;line-height:0}
+
+.fnm{margin:0 .06em}
+.bx{display:inline-block;min-width:.6em;height:.95em;border:1.5px dashed var(--mu);vertical-align:-.1em;margin:0 .05em;border-radius:3px}
+.cr{display:inline-block;width:0;height:1.15em;vertical-align:-.25em;position:relative}
+.cr:after{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2.5px;border-radius:2px;background:var(--ac);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.t{padding:0 .01em}
+/* keyboard */
+#kbd{min-height:0;display:flex}#km,#ka{display:grid;gap:6px;min-height:0;width:100%}#km{grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(5,1fr)}#ka{grid-template-columns:repeat(20,1fr);grid-template-rows:repeat(4,1fr)}
+
+.k{border:0;border-radius:10px;background:var(--ky);font-size:clamp(15px,2.6vh,26px);padding:0;box-shadow:0 2px 0 #0003;min-width:0}
+.k.mt{background:color-mix(in srgb,var(--ac) 20%,var(--ky))}.k.fn{background:var(--kf)}.k.on{background:var(--ac);color:#fff}
+.k:active{background:var(--ac);color:#fff;transform:translateY(2px);box-shadow:none}
+/* overlays */
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:20}
+.pn{background:var(--cd);border-radius:24px;padding:24px 28px;width:min(520px,90vw);box-shadow:0 10px 40px #0006}
+.pn h2{margin:0 0 12px}.sw{display:flex;gap:12px;margin:8px 0 18px}.sw i{width:44px;height:44px;border-radius:50%;border:4px solid transparent}.sw i.on{border-color:var(--fg)}
+#msg{position:fixed;left:50%;top:14%;transform:translate(-50%,-20px) scale(.8);opacity:0;padding:14px 30px;border-radius:30px;font-size:30px;font-weight:800;color:#fff;transition:.25s;pointer-events:none;z-index:30}
+#msg.show{opacity:1;transform:translate(-50%,0) scale(1)}#msg.ok{background:var(--ok)}#msg.ng{background:var(--ng)}
+.sk{animation:sk .4s}@keyframes sk{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.cf{position:fixed;top:-6vh;font-size:30px;animation:fall 1.8s ease-in forwards;pointer-events:none;z-index:25}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+
+#home,#game{animation:fi .5s}@keyframes fi{from{opacity:0;transform:scale(.97)}}
+.pn,#rk{animation:pin .4s}@keyframes pin{from{transform:scale(.75);opacity:0}}
+#fl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#fl span{position:absolute;color:var(--ac);opacity:.13;font-family:"Times New Roman",serif;animation:flo ease-in-out infinite alternate}
+@keyframes flo{from{transform:translateY(24px) rotate(-10deg)}to{transform:translateY(-34px) rotate(10deg)}}
+.logo{display:flex;align-items:center;gap:18px;position:relative}
+.lg{font:300 clamp(100px,20vh,190px)/1 "Times New Roman",serif;background:linear-gradient(120deg,var(--ac) 20%,#ffd43b 45%,var(--ac) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 3.5s linear infinite,lg 1s both;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--ac) 45%,transparent))}
+@keyframes sh{to{background-position:-250% 0}}@keyframes lg{from{transform:scale(.4) rotate(-25deg);opacity:0}}
+.lt2 small{display:block;letter-spacing:.55em;color:var(--mu);font-weight:700;margin-bottom:2px;animation:up .8s .3s both}
+.lt2 h1{animation:up .8s .45s both}
+.menu>*{animation:up .6s both}.menu>:nth-child(1){animation-delay:.5s}.menu>:nth-child(2){animation-delay:.65s}.menu>:nth-child(3){animation-delay:.8s}.menu>:nth-child(4){animation-delay:.95s}
+@keyframes up{from{transform:translateY(18px);opacity:0}}
+#prob.in{animation:up .5s}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:26;display:none;align-items:center;justify-content:center}#fx.go{display:flex}
+.ring{position:absolute;width:40px;height:40px;border-radius:50%;border:6px solid var(--ok);animation:rg .9s ease-out forwards}
+@keyframes rg{to{transform:scale(20);opacity:0}}
+.ok2{position:relative;text-align:center;color:#fff;background:linear-gradient(135deg,#2b9348,#51cf66);padding:18px 46px;border-radius:30px;box-shadow:0 10px 40px #0006;animation:ok 1.4s both}
+.ok2 b{display:block;font-size:50px}.ok2 span{font-size:34px;font-weight:800}.ok2 em{display:block;font-style:normal;color:#ffe066;font-weight:800;margin-top:4px;font-size:22px}
+@keyframes ok{0%{transform:scale(.3);opacity:0}20%{transform:scale(1.12);opacity:1}30%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.pt{position:absolute;width:12px;height:12px;border-radius:3px;background:var(--c);animation:pt 1s ease-out forwards}
+@keyframes pt{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+.glow{animation:gl .9s}@keyframes gl{30%{box-shadow:0 0 0 6px var(--ok),0 0 30px var(--ok)}}
+.rp{position:fixed;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--ac);opacity:.5;pointer-events:none;animation:rp .45s ease-out forwards;z-index:15}
+@keyframes rp{to{transform:scale(4.5);opacity:0}}
+.t.pp2{display:inline-block;animation:pp2 .25s}@keyframes pp2{0%{transform:scale(1.6);color:var(--ac)}}
+#intro{background:radial-gradient(circle,#000a,#000d)}
+#itx{font-size:clamp(48px,13vw,150px);font-weight:900;color:#fff;letter-spacing:.1em;text-shadow:0 0 40px var(--ac)}
+#itx.pp{animation:ip .65s ease-out}@keyframes ip{0%{transform:scale(2.4);opacity:0}40%{transform:scale(1);opacity:1}100%{transform:scale(.92);opacity:.25}}
+
+.k{background:var(--cd);border:1px solid var(--kf);border-radius:8px;box-shadow:0 1px 0 var(--kf);font-size:clamp(16px,3vh,28px)}
+.k.n,.k.fn{background:var(--kf)}.k.en{background:var(--ac);color:#fff;border-color:var(--ac)}.k.on{background:var(--ac);color:#fff}
+.k:active{background:var(--ac);color:#fff;transform:translateY(1px);box-shadow:none}
+#kbd{padding:6px;background:var(--ky);border-radius:14px;box-sizing:border-box}
+#km{grid-template-columns:repeat(4,1fr) .22fr repeat(4,1fr) .22fr repeat(2,1fr);grid-template-rows:repeat(4,1fr)}
+.sb{font-size:.6em;vertical-align:-.5em;line-height:0;padding:0 .3em}.sb .bx{min-width:.45em;height:.6em;opacity:.5}
+.lgs .pr{opacity:.8}
+.lg{line-height:1.4;padding:.12em .18em .1em .06em;background:linear-gradient(120deg,var(--ac) 20%,color-mix(in srgb,var(--ac) 35%,#fff) 45%,var(--ac) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text}
+
+.nav{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.nb{position:relative;border:0;border-radius:14px;background:var(--cd);box-shadow:0 3px 10px #0002;padding:10px 0;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nb i{font-style:normal;font-size:24px}.nb:active{transform:scale(.95)}.nb .dot{position:absolute;top:-4px;right:-2px;margin:0}
+#pchip{position:absolute;left:14px;top:14px;z-index:3}
+.pcd{border-radius:16px;padding:6px;box-shadow:0 3px 12px #0003;cursor:pointer;animation:up .6s .2s both}
+.pin{--fg:#1d2433;--mu:#667085;background:#ffffffdc;color:#1d2433;border-radius:12px;padding:8px 14px}
+.pin .t1{font-size:12px;color:#667085}.pin .n1{font-size:22px;font-weight:800;line-height:1.3}
+#hub{height:100%;display:flex;flex-direction:column;gap:8px;padding:8px 12px;box-sizing:border-box;animation:fi .4s}
+#hh{display:flex;align-items:center;gap:14px}#hpt{font-weight:800;font-size:20px}#hlv{flex:1;display:flex;align-items:center;gap:8px}
+.bar{display:inline-block;width:min(260px,40vw);height:10px;background:var(--ky);border-radius:6px;overflow:hidden;vertical-align:middle}.bar i{display:block;height:100%;background:var(--ac)}
+#htabs{display:flex;gap:6px;overflow-x:auto;flex:none}.tab{border:0;border-radius:14px;padding:10px 16px;font-weight:700;background:var(--cd);white-space:nowrap;font-size:15px}.tab.on{background:var(--ac);color:#fff}
+.dot{background:var(--ng);color:#fff;border-radius:10px;font-size:12px;padding:0 6px;margin-left:6px}
+#pg{flex:1;min-height:0;overflow:auto;padding-bottom:24px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.it{--rc:#9aa3b5;position:relative;border:3px solid var(--rc);border-radius:14px;background:var(--cd);padding:6px;text-align:center;box-shadow:0 0 10px color-mix(in srgb,var(--rc) 45%,transparent);overflow:hidden}
+.it.r1{--rc:#9aa3b5}.it.r2{--rc:#4dabf7}.it.r3{--rc:#b266ff}.it.r4{--rc:#ffc400}.it.r5{--rc:#ff4d8d;animation:rbw 3s linear infinite}
+@keyframes rbw{0%,100%{border-color:#ff4d8d;box-shadow:0 0 14px #ff4d8d}33%{border-color:#ffd43b;box-shadow:0 0 14px #ffd43b}66%{border-color:#4dabf7;box-shadow:0 0 14px #4dabf7}}
+.cv{height:74px;display:flex;align-items:center;justify-content:center;font-family:"Times New Roman",serif;font-weight:700;border-radius:8px;background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 28%,transparent),color-mix(in srgb,var(--rc) 6%,transparent));color:var(--fg);overflow:hidden;word-break:break-all;line-height:1.1}
+.bgp{height:74px;border-radius:8px;background-color:#fff}
+.fxp{height:74px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;background:#eef1f7;border-radius:8px;--fg:#1d2433}
+.tib{height:74px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.nm{font-size:12px;font-weight:700;margin-top:4px;min-height:2.4em;line-height:1.2;word-break:break-all}.rs{font-size:12px;font-weight:800}
+.bd{position:absolute;top:4px;left:4px;background:var(--ng);color:#fff;font-size:10px;font-weight:800;border-radius:6px;padding:1px 5px}
+.it.un{filter:grayscale(1);opacity:.55}.it.sel{outline:3px solid var(--ac);outline-offset:2px}
+@keyframes bga{0%{background-position:0 0,0% 50%}100%{background-position:100px 100px,100% 50%}}
+@keyframes nfa{to{background-position:100% 0}}@keyframes nfn{to{text-shadow:0 0 3px #4dd2ff,0 0 10px #4dd2ff,0 0 22px #00a2ff}}
+.btn.pri{background:var(--ac);color:#fff}.btn:disabled{opacity:.5}
+.gml{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.gml h3{margin:0 0 4px}
+.rts{display:flex;flex-wrap:wrap;gap:4px 10px;font-weight:700;font-size:14px;margin:8px 0}.gbt{display:flex;gap:8px;margin:10px 0 4px}
+.pw{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.3fr);gap:12px}
+.pcard{border-radius:22px;padding:16px;box-shadow:0 6px 20px #0003}
+.pcs{display:flex;gap:8px;margin-top:10px;justify-content:center}.pcs .it,.pcs .slt{width:88px}.slt{border:2px dashed #bbb;border-radius:12px;min-height:110px}
+.pcs2{display:flex;gap:10px;margin-bottom:10px}.slotc{position:relative;width:110px;border-radius:16px;padding:4px}.slotc.on{outline:3px solid var(--ac)}.slotc .x{position:absolute;top:0;right:0;border:0;border-radius:50%;width:26px;height:26px;background:var(--ng);color:#fff;z-index:2}
+.emp{height:130px;display:flex;align-items:center;justify-content:center;color:var(--mu);border:2px dashed var(--kf);border-radius:12px}
+.sub{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.sc{display:flex;flex-direction:column;gap:6px}
+.fe .fi{display:flex;gap:14px;align-items:center;margin-top:8px}.fe .it{width:118px}
+input#pn{width:100%;box-sizing:border-box;padding:10px 12px;font-size:18px;border-radius:10px;border:2px solid var(--kf);background:var(--cd);color:var(--fg);-webkit-user-select:text;user-select:text;margin-top:4px}
+.al{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}.ac{display:flex;gap:10px;align-items:center}.ac.dn{opacity:.55}.ac b{display:block}.ac .bar{width:100%;margin:4px 0;display:block}
+.wr{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.wr .it{width:104px}.wb{display:flex;flex-wrap:wrap;gap:6px}
+.dtt .it{width:130px;margin:0 auto 10px}
+#gr{background:#000d;flex-direction:column;z-index:35}
+.orb{position:absolute;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#fff,var(--c));box-shadow:0 0 60px 30px var(--c);animation:orb 1.3s ease-in forwards;pointer-events:none}
+@keyframes orb{0%{transform:scale(.2);opacity:0}40%{transform:scale(1.2);opacity:1}70%{transform:scale(1)}100%{transform:scale(26);opacity:0}}
+#gb{position:relative;text-align:center;opacity:0;animation:gbi .01s 1.2s forwards}@keyframes gbi{to{opacity:1}}
+.gt{font-size:26px;font-weight:800;color:#fff;margin-bottom:12px}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,128px);gap:10px;justify-content:center;max-width:720px;max-height:62vh;overflow:auto;padding:6px;margin:0 auto 14px}
+.gi{animation:gp .45s both;animation-delay:calc(1.3s + var(--i)*.13s)}@keyframes gp{from{transform:scale(.2) rotate(-10deg);opacity:0}}
+#tq{position:fixed;top:64px;right:12px;z-index:60;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-width:80vw}
+.tt{background:var(--cd);border-left:6px solid var(--ac);padding:10px 14px;border-radius:12px;box-shadow:0 4px 14px #0004;animation:tt 3.6s both;font-weight:700}
+@keyframes tt{0%{transform:translateX(120%)}8%{transform:none}90%{opacity:1}100%{opacity:0}}
+.rt{display:inline-block;position:relative;padding-left:.9em;vertical-align:baseline}
+.rt:before{content:"";position:absolute;left:0;top:0;bottom:0;width:.9em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12L2 10.5L5 17.5L9.6 1L10 1' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12L2 10.5L5 17.5L9.6 1L10 1' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
+
+#sh{display:flex;align-items:center;justify-content:space-between;gap:8px}#sh .btn{padding:4px 12px;font-size:15px}.sz{display:flex;gap:6px}
+#S .row{overflow-wrap:anywhere;word-break:break-all}
+.rd{display:block;border-top:.07em solid currentColor;padding:.1em .12em 0;margin-left:-.02em}
+
+.rt{display:inline-flex;align-items:stretch;vertical-align:middle;padding-left:0}.rt:before{content:none!important}
+.rz{width:.8em;flex:none;align-self:stretch;height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.2;margin-right:-.02em}.rz path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#mn{position:relative}#Rt.xp{position:absolute;inset:0;z-index:6;background:var(--bg)}#Rt.xp>.card:first-child{display:none}#sp{display:none;font-size:26px;overflow:auto;flex:none}#Rt.xp #sp{display:block}
+#V{flex:1;overflow:auto;padding-bottom:20px}#mt{margin-bottom:6px}#mt .chip{padding:6px 12px;font-size:14px}
+.tt{pointer-events:auto}.tt button{padding:4px 10px;margin-left:8px}#dt{z-index:50}
+.sp{position:fixed;z-index:40;pointer-events:none;font-size:22px;margin:-11px;animation:spr var(--du) ease-out forwards}@keyframes spr{to{transform:translate(var(--dx),var(--dy)) rotate(300deg) scale(.4);opacity:0}}
+.fl2{position:fixed;inset:0;z-index:39;pointer-events:none;animation:fl2 .5s ease-out forwards}@keyframes fl2{from{opacity:1}to{opacity:0}}
+.quake{animation:qk .6s}@keyframes qk{20%{transform:translate(-8px,6px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-6px,-4px)}80%{transform:translate(5px,5px)}}
+#itx[data-v=e13].pp{animation:isl .6s ease-out forwards;opacity:1}@keyframes isl{0%{transform:translateX(-120vw)}60%{transform:translateX(3vw)}100%{transform:none}}
+#itx[data-v=e14].pp{color:#8ff;text-shadow:0 0 10px #0ff,0 0 30px #0ff,0 0 60px #08f;animation:ine .65s forwards;opacity:1}@keyframes ine{0%,20%,40%{opacity:.1}10%,30%,50%,100%{opacity:1}}
+#itx[data-v=e15].pp{animation:izm .55s ease-out forwards;opacity:1}@keyframes izm{0%{transform:scale(6);filter:blur(20px);opacity:0}100%{transform:none;filter:none;opacity:1}}
+#itx[data-v=e16].pp{background:linear-gradient(90deg,#b8860b,#fff3b0,#ffd700,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 20px gold);animation:izm .5s forwards;opacity:1}
+#itx[data-v=e17].pp{background:linear-gradient(90deg,#f33,#fa0,#ff0,#3d3,#0cf,#a4f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:ish .65s forwards;opacity:1}@keyframes ish{20%{transform:translate(-14px,8px) rotate(-3deg)}40%{transform:translate(14px,-8px) rotate(3deg)}60%{transform:translate(-8px,-6px)}80%{transform:translate(6px,6px)}100%{transform:none}}
+#chb{position:fixed;left:6px;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:45;font-size:22px}
+#cht{position:fixed;left:6px;top:calc(env(safe-area-inset-top,0px) + 104px);width:min(340px,72vw);max-height:46vh;z-index:45;background:var(--cd);border-radius:14px;box-shadow:0 4px 20px #0005;padding:8px;display:flex;flex-direction:column;gap:6px}
+#chl{overflow:auto;flex:1;font-size:14px;min-height:60px}#chl div{padding:2px 0;word-break:break-all}#chi{display:flex;gap:6px}#chi input{flex:1;min-width:0;font-size:16px;padding:6px;border-radius:8px;border:2px solid var(--kf);background:var(--bg);color:var(--fg);-webkit-user-select:text;user-select:text}
+.sb>.bx:not(:has(.cr)){display:none}
+/* ===== v9 fixes: radical / exponent fraction ===== */
+.rt{display:inline-flex;align-items:stretch;vertical-align:middle;padding-left:0}
+.rz{width:.82em;flex:none;align-self:stretch;height:auto;margin-top:.035em;overflow:visible;fill:none;stroke:currentColor;stroke-width:.07em;stroke-linejoin:round;stroke-linecap:butt;margin-right:0}
+.rz path{vector-effect:non-scaling-stroke}
+.rd{display:block;border-top:0;background:linear-gradient(currentColor,currentColor) 0 0/100% .07em no-repeat;padding:.17em .14em 0;margin-left:0}
+.rg{display:inline-block;width:.3em}
+.t+.rt,.su+.rt{margin-left:.3em}
+.su:has(.fr,.rt,.lgs){display:inline-block;line-height:1.15;vertical-align:.8em}
+.su .fr{font-size:.85em;margin:0 .06em;vertical-align:middle}
+.su .nu,.su .de{line-height:1.15;padding-left:.14em;padding-right:.14em}
+.su .nu{border-bottom-width:max(.07em,1.4px)}
+.su .su{vertical-align:.65em}
+
+/* ===== v10: n乗根 / 難易度 / 演出 ===== */
+.nr{display:inline-flex;align-items:stretch;vertical-align:middle}
+.ix{font-size:.55em;align-self:flex-start;margin:.15em -.45em 0 .08em;position:relative;z-index:1;line-height:1;padding:0 .1em}
+.ix .bx{min-width:.5em;height:.7em}
+#difl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.dc{--c:#888;display:flex;align-items:center;gap:12px;border:0;border-left:8px solid var(--c);border-radius:16px;padding:12px 14px;background:var(--cd);box-shadow:0 3px 10px #0002;text-align:left;font-size:16px;width:100%}
+.dc:active{transform:scale(.98)}.dc .di{font-size:30px}.dc .dn{flex:1}.dc .dn b{font-size:20px;display:block}.dc .dn small{color:var(--mu);font-size:13px}
+.dc .dr{font-size:13px;text-align:right;color:var(--mu);line-height:1.4}
+.dc.lock{opacity:.5;filter:grayscale(1)}
+.dc.chs{background:linear-gradient(90deg,#2a0014,#4a0a2a);color:#ffd6e0}.dc.chs small,.dc.chs .dr{color:#e59ab0}
+.dc.chs:not(.lock){animation:chb 1.4s ease-in-out infinite alternate}@keyframes chb{to{box-shadow:0 0 18px #e0103a}}
+#mfx{z-index:70;flex-direction:column;overflow:hidden;background:#000}
+#mfx .mfb{position:absolute;inset:0;animation:mfin .3s both}@keyframes mfin{from{opacity:0}}
+.mf-easy .mfb{background:linear-gradient(160deg,#e6fcf5,#8ce99a 60%,#51cf66)}
+.mf-basic .mfb{background:linear-gradient(160deg,#e7f5ff,#74c0fc 55%,#1c7ed6)}
+.mf-standard .mfb{background:radial-gradient(circle,#fff3bf,#ffd43b 45%,#f08c00)}
+.mf-hard .mfb{background:radial-gradient(circle at 50% 120%,#ffd43b,#ff6b00 35%,#7a1500 80%,#200)}
+.mf-extreme .mfb{background:radial-gradient(circle,#2b2b6b,#0b0b2a 60%,#000)}
+.mf-chaos .mfb{inset:-60%;background:conic-gradient(from 0deg,#000,#6b0020,#000,#3b0764,#000,#8a0000,#000);animation:mfin .3s both,mcs 2.4s linear infinite}
+@keyframes mcs{to{transform:rotate(360deg)}}
+.mf-hard{animation:mshk .25s 4}.mf-extreme{animation:mshk .08s 14}.mf-chaos{animation:mshk .06s infinite}
+@keyframes mshk{25%{transform:translate(-8px,5px)}50%{transform:translate(7px,-6px)}75%{transform:translate(-5px,-4px)}}
+#mfx .mft{position:relative;font:900 clamp(54px,15vw,170px)/1.1 "Times New Roman",serif;letter-spacing:.06em;color:#fff;text-shadow:0 0 30px var(--mc),0 4px 0 #0004;animation:mtp .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes mtp{from{transform:scale(2.6);opacity:0}}
+.mf-hard .mft{animation:mtp .5s both,mhf .15s .5s 8 alternate}@keyframes mhf{to{text-shadow:0 0 40px #ff0,0 0 10px #f60}}
+.mf-extreme .mft::before,.mf-extreme .mft::after,.mf-chaos .mft::before,.mf-chaos .mft::after{content:attr(data-t);position:absolute;left:0;top:0;white-space:nowrap}
+.mf-extreme .mft::before,.mf-chaos .mft::before{color:#ff2b5e;text-shadow:none;clip-path:inset(0 0 55% 0);animation:mg1 .35s steps(2) infinite}
+.mf-extreme .mft::after,.mf-chaos .mft::after{color:#2bd9ff;text-shadow:none;clip-path:inset(55% 0 0 0);animation:mg2 .3s steps(2) infinite}
+@keyframes mg1{0%{transform:translate(-6px,0)}50%{transform:translate(5px,-3px)}100%{transform:translate(-3px,2px)}}
+@keyframes mg2{0%{transform:translate(6px,0)}50%{transform:translate(-5px,3px)}100%{transform:translate(3px,-2px)}}
+.mf-chaos .mft{color:#ffdce6;text-shadow:0 0 40px #e0103a,0 0 90px #7a00c8;letter-spacing:.12em}
+#mfx .mfs{position:relative;margin-top:8px;font-size:clamp(16px,3vw,28px);font-weight:800;color:#fff;letter-spacing:.3em;text-shadow:0 2px 8px #0008;animation:up .8s .3s both}
+#mfx .mp{position:absolute;left:var(--x);top:var(--y);font-size:var(--s);pointer-events:none;animation:mfp var(--du) var(--dl) ease-out both}
+@keyframes mfp{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+#mfx .mp.sw{animation:mfw var(--du) var(--dl) ease-in both}
+@keyframes mfw{0%{opacity:0;transform:rotate(var(--a0)) translateX(var(--r0))}20%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--a0) + 540deg)) translateX(0)}}
+.mrg{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:6px solid #fff;animation:mrg 1.3s ease-out both}
+@keyframes mrg{from{transform:scale(.2);opacity:1}to{transform:scale(28);opacity:0}}
+.mfl{position:absolute;inset:0;background:#fff;opacity:0;animation:mfl .9s .1s both}
+@keyframes mfl{0%,100%{opacity:0}8%,38%{opacity:.95}14%,44%{opacity:.1}}
+.mf-chaos .mfl{background:#ff0033;animation:mfl 1.6s .1s both}
+.mcr{position:absolute;inset:0;width:100%;height:100%}
+.mcr polyline{fill:none;stroke:#ff1744;stroke-width:1.6;filter:drop-shadow(0 0 3px #f00);stroke-dasharray:400;stroke-dashoffset:400;animation:mcd .7s ease-out forwards}
+@keyframes mcd{to{stroke-dashoffset:0}}
+body.chaos{--ac:#e0103a;--bg:#14000a;--bg2:#2b0016;--cd:#230b16;--fg:#ffe3ea;--mu:#b88393;--ky:#3a1224;--kf:#52203a}
+body.chaos::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:18;background:radial-gradient(circle,transparent 42%,#e0103a55 100%);animation:chp 2.2s ease-in-out infinite alternate}
+@keyframes chp{from{opacity:.3}to{opacity:1}}
+body.chaos #stars{color:#ff2a55;text-shadow:0 0 14px #e0103a;animation:chg 2.6s infinite}
+@keyframes chg{0%,92%,100%{transform:none}94%{transform:translate(3px,-2px) skewX(8deg)}96%{transform:translate(-3px,2px)}}
+body.chaos #pm{text-shadow:0 0 10px #e0103a66}
+</style></head><body>
+<div id="home">
+ <div id="fl"></div><div id="pchip"></div><div class="big">∫</div>
+ <div class="logo"><div class="lg">∫</div><div class="lt2"><small>INTEGRAL</small><h1>積分<span>パズル</span></h1></div></div><p>数Ⅲまでの不定積分で遊ぼう</p>
+ <div class="menu">
+  <button class="mb" id="bMP">👥 マルチプレイ<span>協力・対戦。フレンドとも遊べる</span></button><button class="mb pri" id="bChal">10問チャレンジ<span>Easy〜Extreme（＋Chaos）から難易度を選べる全10問。ベストタイムを狙え！</span></button>
+  <div class="card"><b style="font-size:20px">フリー練習</b><span class="lb" style="margin-left:8px">難易度を選んで無限に解く</span><div class="chips" id="chips"></div></div>
+  <div class="nav" id="nav"></div><button class="mb" id="bSet">⚙ 設定・テーマカラー</button>
+  <div class="lb" id="best" style="text-align:center"></div>
+ </div>
+</div>
+<div id="game" class="hide">
+ <div id="hd"><button class="btn" id="bHome">🏠</button><div class="t" id="ttl"></div><div id="dots"></div><div class="s" id="hud"></div><button class="btn" id="bSet2">⚙</button></div>
+ <div id="mn">
+  <div id="L">
+   <div class="card" id="prob"><div id="stars"></div><div id="pm" class="m"></div></div>
+   <div class="card" id="ab"><span class="lb">答え ＝</span><div id="A"></div><button class="btn" id="go">判定</button></div>
+  </div>
+  <div id="Rt">
+   <div class="card"><div id="hb"><button class="btn" data-h="0">ヒント1</button><button class="btn" data-h="1">ヒント2</button><button class="btn" data-h="2">ヒント3</button><button class="btn" id="gu" style="margin-left:auto">答えを見る</button></div><div id="ht"></div></div>
+   <div class="card" id="sc"><div id="sh"><span class="lb">途中式メモ（タップで位置指定・下の空白をタップで改行）</span><span class="sz"><button class="btn" id="zm">A−</button><button class="btn" id="zp">A＋</button><button class="btn" id="zx">⤢</button></span></div><div id="S"></div></div>
+  </div>
+ </div>
+ <div id="kbd" class="m"><div id="km"></div><div id="ka" class="hide"></div><div id="kl" class="hide"></div><div id="kr" class="hide"></div></div>
+</div>
+<div id="hub" class="hide"><div id="hh"><button class="btn" id="hBack">🏠</button><div id="hpt"></div><div id="hlv"></div></div><div id="htabs"></div><div id="pg"></div></div>
+<div class="ov hide" id="dt"><div class="pn" id="dtp" style="text-align:center"></div></div>
+<div class="ov hide" id="gr"></div><div id="tq"></div>
+<div class="ov hide" id="dif"><div class="pn" style="width:min(640px,94vw);max-height:90vh;overflow:auto"><h2>10問チャレンジ</h2><div class="lb" style="white-space:normal">難易度を選んでね。10問中6問以上正解でクリア。クリアするとベストタイムが記録されるよ。</div><div id="difl"></div><div style="text-align:right;margin-top:12px"><button class="btn" id="difx">とじる</button></div></div></div><div class="ov hide" id="mfx"></div>
+<div class="ov hide" id="set"><div class="pn"><h2>⚙ 設定</h2><b>テーマカラー</b><div class="sw" id="sw"></div><b>表示モード</b><div class="chips" id="th"></div><div style="text-align:right;margin-top:18px"><button class="btn" id="setOk" style="background:var(--ac);color:#fff">とじる</button></div></div></div>
+<div class="ov hide" id="res"><div class="pn" style="text-align:center"><h2>結果発表</h2><div id="rk" style="font-size:90px;font-weight:800;color:var(--ac)"></div><div id="rs" style="font-size:22px;margin-bottom:16px"></div><button class="btn" id="rAgain" style="background:var(--ac);color:#fff">もう一度</button> <button class="btn" id="rHome">ホームへ</button></div></div>
+<div class="ov hide" id="intro"><div id="itx"></div></div><div class="ov hide" id="mp"><div class="pn" id="mpp" style="width:min(720px,94vw);max-height:88vh;overflow:auto"></div></div><div id="cht" class="hide"><div id="chl"></div><div id="chi"><input id="chx" maxlength="80" placeholder="メッセージ"><button class="btn" id="chs">送信</button></div></div><button id="chb" class="btn hide">💬</button><div id="fx"></div><div id="msg"></div>
+<script>
+const $=i=>document.getElementById(i);
+let RM=null,LBY=null,MP=null,V=null,ME={uid:null};
+const SQ='<svg class=rz viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M0 12.5L2 11L5 18.5L9.4 0H10.7"/></svg>';
+/* ---------- パーサ ---------- */
+function parse(s){
+ const t=s.match(/\d+\.?\d*|\.\d+|sin|cos|tan|cot|sec|csc|ln|sqrt|abs|pi|[ex]|[-+*\/^()]/g)||[];
+ if(t.join('')!==s)throw 0;let p=0;const pk=()=>t[p];
+ const ex=()=>{let a=tm();while(pk()=='+'||pk()=='-'){const o=t[p++];a={k:o=='+'?'add':'sub',l:a,r:tm()}}return a};
+ const tm=()=>{let a=un();for(;;){const c=pk();if(c=='*'||c=='/'){p++;a={k:c=='*'?'mul':'div',l:a,r:un()}}else if(c&&/^(\d|\.|x|e|pi|sin|cos|tan|cot|sec|csc|ln|sqrt|abs|\()/.test(c))a={k:'mul',l:a,r:un()};else return a}};
+ const un=()=>{if(pk()=='-'){p++;return{k:'neg',a:un()}}if(pk()=='+'){p++;return un()}return pw()};
+ const pe=()=>{if(pk()=='-'){p++;return{k:'neg',a:at()}}return at()};
+ const pw=()=>{const a=at();if(pk()=='^'){p++;return{k:'pow',l:a,r:pe()}}return a};
+ const at=()=>{const c=t[p++];if(c===undefined)throw 0;
+  if(/^[\d.]/.test(c))return{k:'n',v:+c};if(c=='x')return{k:'v'};if(c=='e'||c=='pi')return{k:'c',v:c};
+  if(c=='('){const a=ex();if(t[p++]!=')')throw 0;return{k:'p',a}}
+  if(['sin','cos','tan','cot','sec','csc','ln','sqrt','abs'].includes(c)){let e=null;if(pk()=='^'){p++;e=pe()}const f={k:'f',n:c,a:at()};return e?{k:'pow',l:f,r:e}:f}
+  throw 0};
+ const r=ex();if(p<t.length)throw 0;return r}
+const FM={sin:Math.sin,cos:Math.cos,tan:Math.tan,cot:x=>1/Math.tan(x),sec:x=>1/Math.cos(x),csc:x=>1/Math.sin(x),ln:Math.log,sqrt:Math.sqrt,abs:Math.abs};
+function ev(n,x){switch(n.k){case'n':return n.v;case'v':return x;case'c':return n.v=='e'?Math.E:Math.PI;case'p':return ev(n.a,x);case'neg':return-ev(n.a,x);
+ case'add':return ev(n.l,x)+ev(n.r,x);case'sub':return ev(n.l,x)-ev(n.r,x);case'mul':return ev(n.l,x)*ev(n.r,x);case'div':return ev(n.l,x)/ev(n.r,x);
+ case'pow':return Math.pow(ev(n.l,x),ev(n.r,x));case'f':return FM[n.n](ev(n.a,x))}}
+const U=n=>n.k=='p'?n.a:n;
+function FN(n,sp){const a=U(n.a),s=R(a);
+ if(n.n=='sqrt')return`<span class=rt>${SQ}<span class=rd>${s}</span></span>`;
+ if(n.n=='abs')return'|'+s+'|';
+ const simple=['v','c','n'].includes(a.k)||(a.k=='f'&&a.n=='abs');
+ return`<span class=fnm>${n.n=='ln'?'log':n.n}</span>${sp}`+(simple?s:'('+s+')')}
+function R(n){switch(n.k){case'n':return n.v;case'v':return'<i>x</i>';case'c':return n.v=='e'?'e':'π';case'p':return'('+R(n.a)+')';case'neg':return'−'+R(n.a);
+ case'add':return R(n.l)+'+'+R(n.r);case'sub':return R(n.l)+'−'+R(n.r);
+ case'mul':{const r=R(n.r);return R(n.l)+(/^\d/.test(r)?'·':/^<span class=rt>/.test(r)?'<span class=rg></span>':'')+r}
+ case'div':return`<span class=fr><span class=nu>${R(U(n.l))}</span><span class=de>${R(U(n.r))}</span></span>`;
+ case'pow':{const sp=`<span class=su>${R(U(n.r))}</span>`;const l=n.l;return l.k=='f'&&l.n!='sqrt'&&l.n!='abs'?FN(l,sp):R(l)+sp}
+ case'f':return FN(n,'')}}
+/* ---------- エディタ ---------- */
+const MAP={'·':'*','−':'-','π':'pi','÷':'/'};
+const ts=l=>l.map(it=>typeof it=='string'?(MAP[it]||it):it.t=='frac'?'(('+ts(it.a)+')/('+ts(it.b)+'))':it.t=='sup'?'^('+ts(it.a)+')':it.t=='sqrt'?'sqrt('+ts(it.a)+')':it.t=='nroot'?'(('+ts(it.a)+')^(1/('+ts(it.b)+')))':it.t=='log'?(it.b.length?'(ln('+ts(it.a)+')/ln('+ts(it.b)+'))':'ln('+ts(it.a)+')'):'abs('+ts(it.a)+')').join('');
+const CR='<span class=cr></span>';
+const nl=it=>typeof it=='string'?/^[0-9.a-zA-Zπ]$/.test(it):1;
+class Ed{
+ constructor(el,m){this.el=el;this.m=m;this.rs()}
+ rs(){this.L=[[]];this.li=0;this.p=[];this.i=0;this.h=[]}
+ get l(){let l=this.L[this.li];for(const[a,f]of this.p)l=l[a][f];return l}
+ ins(it){this.l.splice(this.i++,0,it)}
+ go(f){this.p.push([this.i-1,f]);this.i=0}
+ ch(c){this.ins(c);if(/^[a-z]$/.test(c))this.auto()}
+ auto(){const l=this.l,i=this.i;for(const w of ['sin','cos','tan','cot','sec','csc','log','int','ln']){const n=w.length;for(let b=Math.max(0,i-n);b<i;b++){if(b+n>l.length)continue;const sg=l.slice(b,b+n);if(sg.every(t=>typeof t=='string'&&t.length==1)&&sg.join('')==w){l.splice(b,n);this.i=b;this.cv(w);return}}}}
+ cv(w){const l=this.l;if(w=='int'){this.ins('∫');return}
+  let inner=null;if(l[this.i]=='('){let d=0,m=-1;for(let k=this.i;k<l.length;k++){if(l[k]=='(')d++;else if(l[k]==')'){d--;if(!d){m=k;break}}}if(m>0)inner=l.splice(this.i,m-this.i+1).slice(1,-1)}
+  if(w=='log'||w=='ln'){if(inner)this.ins({t:'log',b:[],a:inner,o:['b','a']});else this.lg()}
+  else if(inner){this.ins(w);this.ins('(');inner.forEach(x=>this.ins(x));this.ins(')')}else this.fn(w)}
+ lg(){this.ins({t:'log',b:[],a:[],o:['b','a']});this.go('a')}
+ fn(n){this.ins(n);this.ins('(');this.ins(')');this.i--}
+ sup(init){this.ins({t:'sup',a:init||[]});if(!init)this.go('a')}
+ box(t){this.ins({t,a:[]});this.go('a')}
+ nroot(){this.ins({t:'nroot',a:[],b:[],o:['b','a']});this.go('b')}
+ ord(it){return it.o||(it.b?['a','b']:['a'])}
+ frac(){this.ins({t:'frac',a:[],b:[],o:['b','a']});this.go('b')}
+ div(){const l=this.l;let j=this.i;
+  if(j>0&&l[j-1]==')'){let d=0;for(let k=j-1;k>=0;k--){if(l[k]==')')d++;else if(l[k]=='('){d--;if(!d){j=k;if(k>0&&['sin','cos','tan','ln'].includes(l[k-1]))j=k-1;break}}}}
+  else while(j>0&&nl(l[j-1]))j--;
+  const a=l.splice(j,this.i-j);this.i=j;this.ins({t:'frac',a,b:[]});this.go('b')}
+ right(){const l=this.l;
+  if(this.i<l.length){const it=l[this.i];if(typeof it=='object'){this.p.push([this.i,this.ord(it)[0]]);this.i=0}else this.i++}
+  else if(this.p.length){const[a,f]=this.p.pop();const par=this.l,o=this.ord(par[a]),k=o.indexOf(f);if(k+1<o.length){this.p.push([a,o[k+1]]);this.i=0}else this.i=a+1}}
+ left(){const l=this.l;
+  if(this.i>0){const it=l[this.i-1];if(typeof it=='object'){const o=this.ord(it),f=o[o.length-1];this.p.push([this.i-1,f]);this.i=it[f].length}else this.i--}
+  else if(this.p.length){const[a,f]=this.p.pop();const par=this.l,o=this.ord(par[a]),k=o.indexOf(f);if(k>0){const g=o[k-1];this.p.push([a,g]);this.i=par[a][g].length}else this.i=a}}
+ back(){const l=this.l;
+  if(this.i>0){const it=l[this.i-1];if(typeof it=='string'||!(it.a.length||(it.b&&it.b.length))){if(it=='('&&l[this.i]==')')l.splice(this.i,1);l.splice(--this.i,1)}else this.left()}
+  else if(this.p.length){const[a,f]=this.p.pop();const par=this.l,it=par[a];if(!(it.a.length||(it.b&&it.b.length))){par.splice(a,1);this.i=a}else{this.p.push([a,f]);this.left()}}
+  else if(this.m&&this.li>0&&!this.L[this.li].length){this.L.splice(this.li--,1);this.i=this.L[this.li].length}}
+ nl(){if(this.m){this.L.splice(++this.li,0,[]);this.p=[];this.i=0}}
+ clr(){this.L[this.li]=[];this.p=[];this.i=0}
+ und(){const x=this.h.pop();if(!x)return;const o=JSON.parse(x);this.L=o[0];this.li=o[1];this.p=o[2];this.i=o[3]}
+ key(){return this.p.map(x=>x.join('.')).join('/')}
+ tap(ev){const row=ev.target.closest('.row'),t=ev.target.closest('[data-k]');
+  if(row)this.li=+row.dataset.r;
+  if(!t||!row){this.p=[];this.i=this.L[this.li].length;return}
+  const k=t.dataset.k;this.p=k?k.split('/').map(s=>{const[a,f]=s.split('.');return[+a,f]}):[];
+  let n=+t.dataset.n;if(!t.classList.contains('bx')){const r=t.getBoundingClientRect();if(ev.clientX>r.left+r.width/2)n++}this.i=n}
+ R(){this.el.innerHTML=this.L.map((ln,k)=>{this.a=foc===this&&k==this.li;return`<div class="row${this.a&&this.m?' on':''}" data-r="${k}">${this.rl(ln,'')}</div>`}).join('')}
+ rl(l,k){const c=this.a&&this.key()==k;if(!l.length)return`<span class=bx data-k="${k}" data-n="0">${c?CR:''}</span>`;let h='';
+  l.forEach((it,n)=>{if(c&&this.i==n)h+=CR;h+=this.ri(it,k,n)});if(c&&this.i==l.length)h+=CR;return h}
+ ri(it,k,n){const q=f=>this.rl(it[f],(k?k+'/':'')+n+'.'+f),d=`data-k="${k}" data-n="${n}"`;
+  if(typeof it=='string')return`<span class=t ${d}>${/^[a-zA-Z]$/.test(it)&&it!='e'?`<i>${it}</i>`:it}</span>`;
+  if(it.t=='frac')return`<span class=fr ${d}><span class=nu>${q('a')}</span><span class=de>${q('b')}</span></span>`;
+  if(it.t=='sup')return`<span class=su ${d}>${q('a')}</span>`;
+  if(it.t=='sqrt')return`<span class=rt ${d}>${SQ}<span class=rd>${q('a')}</span></span>`;
+  if(it.t=='nroot'){const kb=(k?k+'/':'')+n+'.b';return`<span class=nr ${d}><span class=ix data-k="${kb}" data-n="0">${q('b')}</span><span class=rt>${SQ}<span class=rd>${q('a')}</span></span></span>`}
+  if(it.t=='log'){const kb=(k?k+'/':'')+n+'.b';return`<span class=lgs ${d}><span class=fnm>log</span><span class=sb data-k="${kb}" data-n="0">${q('b')}</span><span class=pr>(</span>${q('a')}<span class=pr>)</span></span>`}
+  return`<span ${d}>|${q('a')}|</span>`}
+}
+const A=new Ed($('A')),S=new Ed($('S'),1);let foc=A,sh=0;
+const draw=()=>{A.R();S.R();$('ab').classList.toggle('foc',foc===A);$('sc').classList.toggle('foc',foc===S);fitA();mpMemo()};
+function fitA(){const a=$('A');if(!a)return;a.style.fontSize='';if(!a.clientWidth)return;let z=34;a.style.fontSize=z+'px';while(z>13&&(a.scrollWidth>a.clientWidth+1||a.scrollHeight>a.clientHeight+1)){z-=2;a.style.fontSize=z+'px'}}
+window.addEventListener('resize',()=>fitA());
+$('ab').addEventListener('pointerdown',e=>{foc=A;if(e.target.closest('#A'))A.tap(e);draw()});
+$('sc').addEventListener('pointerdown',e=>{foc=S;if(e.target.closest('#S')){const rw=S.el.querySelectorAll('.row'),lr=rw[rw.length-1];if(lr&&!e.target.closest('.row')&&e.clientY>lr.getBoundingClientRect().bottom){S.li=S.L.length-1;if(S.L[S.li].length)S.nl();else{S.p=[];S.i=0}}else S.tap(e)}draw()});
+/* ---------- キーボード（Desmos風） ---------- */
+const KH=[];
+const AT=(l,f,c,r,cs=1,rs=1,cl='')=>{KH.push(f);return`<button class="k ${cl}" style="grid-column:${c}/span ${cs};grid-row:${r}/span ${rs}" data-i="${KH.length-1}">${l}</button>`};
+const C1=(x,c,r,cl='',lb)=>AT(lb||x,e=>e.ch(x),c,r,1,1,cl);
+const SUP=t=>`<span class=su>${t}</span>`;
+const FR='<span class="fr" style="font-size:.7em"><span class=nu>□</span><span class=de>□</span></span>';
+const INT=e=>{e.ch('∫');e.ch('d');e.ch('x');e.i-=2},DX=e=>{e.ch('d');e.ch('x')};
+const ENT=e=>e===A?judge():e.nl();const UNDO=e=>e.und();
+const ks=()=>{document.querySelectorAll('.lt i').forEach(b=>b.textContent=sh?b.textContent.toUpperCase():b.textContent.toLowerCase());document.querySelectorAll('.sf').forEach(b=>b.classList.toggle('on',!!sh))};
+const LB=C1('x',1,1,'','<i>x</i>')+C1('y',2,1,'','<i>y</i>')+AT('□'+SUP(2),e=>e.sup(['2']),3,1)+AT('□'+SUP('<i>n</i>'),e=>e.sup(),4,1)
+ +C1('(',1,2)+C1(')',2,2)+AT(FR,e=>e.frac(),3,2)+AT('√□',e=>e.box('sqrt'),4,2)
+ +AT('|□|',e=>e.box('abs'),1,3)+AT('e'+SUP('<i>x</i>'),e=>{e.ch('e');e.sup(['x'])},2,3)+AT('∫□<i>dx</i>',INT,3,3)+C1('π',4,3)
+ +AT('ABC',e=>kf('abc'),1,4,1,1,'fn')+C1('C',2,4,'','<i>C</i>')+AT('<span style="font-size:.55em;vertical-align:.5em"><i>n</i></span>√□',e=>e.nroot(),3,4)+C1('e',4,4,'','<i>e</i>');
+const LF=['sin','cos','tan','cot'].map((n,i)=>AT(n,e=>e.fn(n),1+i,1)).join('')+['sec','csc'].map((n,i)=>AT(n,e=>e.fn(n),1+i,2)).join('')+AT('log',e=>e.lg(),3,2)
+ +AT('<i>e</i>',e=>e.ch('e'),4,2)+AT('log<span class=sb style="font-size:.6em">□</span>',e=>{e.lg();e.left()},1,3)+AT('∫',e=>e.ch('∫'),2,3)+AT('∫□<i>dx</i>',INT,3,3)+AT('<span style="font-size:.55em;vertical-align:.5em"><i>n</i></span>√□',e=>e.nroot(),4,3)
+ +AT('ABC',e=>kf('abc'),1,4,1,1,'fn')+AT('|□|',e=>e.box('abs'),2,4)+AT('√□',e=>e.box('sqrt'),3,4)+C1('π',4,4);
+const NM=[['7','8','9','÷'],['4','5','6','·'],['1','2','3','−'],['0','.','=','+']].map((w,r)=>w.map((x,i)=>x=='÷'?AT('÷',e=>e.div(),6+i,1+r,1,1,'w'):AT(x=='·'?'×':x,e=>e.ch(x),6+i,1+r,1,1,'.÷×−=+'.includes(x=='·'?'×':x)&&x!='.'?'w':'n')).join('')).join('');
+const RTK=(lab,t)=>AT(lab,e=>kf(t),11,1,1,1,'fn')+AT('↶',UNDO,12,1,1,1,'fn')+AT('◀',e=>e.left(),11,2,1,1,'fn')+AT('▶',e=>e.right(),12,2,1,1,'fn')+AT('消',e=>{e.clr();undoToast(e)},11,3,1,1,'fn')+AT('⌫',e=>e.back(),12,3,1,1,'fn')+AT('↵',ENT,11,4,2,1,'en');
+const RB=RTK('関数','f'),RF=RTK('戻る','b');
+function kf(m){const k=$('km'),a=$('ka');k.classList.toggle('hide',m=='abc');a.classList.toggle('hide',m!='abc');if(m!='abc')k.innerHTML=(m=='f'?LF:LB)+NM+(m=='f'?RF:RB)}
+const L2=(x,c,r)=>{KH.push(e=>{e.ch(sh?x.toUpperCase():x);sh=0;ks()});return`<button class="k lt" style="grid-column:${c}/span 2;grid-row:${r}" data-i="${KH.length-1}"><i>${x}</i></button>`};
+{let g='';[...'qwertyuiop'].forEach((x,i)=>g+=L2(x,1+2*i,1));[...'asdfghjkl'].forEach((x,i)=>g+=L2(x,1+2*i,2));g+=AT('<i>θ</i>',e=>e.ch('θ'),19,2,2);[...'zxcvbnm'].forEach((x,i)=>g+=L2(x,4+2*i,3));
+ g+=AT('⇧',e=>{sh=!sh;ks()},1,3,3,1,'fn sf')+AT('⌫',e=>e.back(),18,3,3,1,'fn')+AT('1 2 3',e=>kf('b'),1,4,4,1,'fn')+AT('(',e=>e.ch('('),5,4,2)+AT(')',e=>e.ch(')'),7,4,2)+AT('<i>C</i>',e=>e.ch('C'),9,4,2)+AT('◀',e=>e.left(),11,4,2,1,'fn')+AT('▶',e=>e.right(),13,4,2,1,'fn')+AT('↶',UNDO,15,4,2,1,'fn')+AT('↵',ENT,17,4,4,1,'en');
+ $('ka').innerHTML=g}
+kf('b');
+$('kbd').addEventListener('pointerdown',e=>{const b=e.target.closest('.k');if(!b)return;e.preventDefault();const ed=foc,f=KH[+b.dataset.i],s0=JSON.stringify([ed.L,ed.li,ed.p,ed.i]),l0=JSON.stringify(ed.L);f(ed);if(f!==UNDO&&JSON.stringify(ed.L)!=l0){ed.h.push(s0);if(ed.h.length>200)ed.h.shift()}draw()});
+/* ---------- 問題 ---------- */
+const H1=['基本公式が使えないか確認。係数は外に出せるよ。','三角関数の公式、または倍角・半角で次数を下げる。','中身を u と置く。du が式の中に残っているか探そう。','∫f·g′ = f·g − ∫f′·g。微分すると簡単になる方を f に。','分母を因数分解して部分分数に、または割り算で次数を下げる。','微分の形が隠れていないか探そう。積の微分・商の微分・合成関数の微分を逆に見てみる。','式の中で繰り返し出てくる「かたまり」を探そう。置き換えると一気に簡単になるかも。','そのまま積分しようとせず、式変形（有理化・因数分解・割り算・三角関数の公式）で形を変えてみよう。'];
+const P=[
+[1,'x^3+2*x','x^4/4+x^2',0,'各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。','x³ の積分は {x^4/4}'],
+[1,'6*x^2-4*x+1','2*x^3-2*x^2+x',0,'定数 1 の積分は x。','x² の係数 6 は 6÷3 = 2 になる'],
+[1,'e^x+cos(x)','e^x+sin(x)',1,'eˣ は積分しても eˣ。','cos の積分は sin'],
+[1,'1/x^2','-1/x',0,'{x^(-2)} と書き直そう。','−2+1 = −1 を分母に'],
+[1,'sin(x)','-cos(x)',1,'sin x の積分は −cos x。','マイナスを忘れずに'],
+[1,'1/x','ln(abs(x))',0,'1/x は特別な形。','絶対値を付けて ln|x|'],
+[1,'3*e^x-2','3*e^x-2*x',0,'定数 −2 の積分は −2x。','eˣ の係数 3 はそのまま'],
+[2,'sqrt(x)','2/3*x^(3/2)',0,'√x = {x^(1/2)}','指数は 1/2+1 = 3/2。÷(3/2) は ×2/3'],
+[2,'(2*x+1)^3','(2*x+1)^4/8',2,'u = 2x+1 とおくと du = 2dx。','4乗になって、÷4 と ÷2 で 1/8'],
+[2,'sin(2*x)','-cos(2*x)/2',2,'u = 2x とおくと dx = du/2。','−cos(2x) に 1/2 をかける'],
+[2,'1/x+e^(2*x)','ln(abs(x))+e^(2*x)/2',2,'1/x の積分は ln|x|。','e^(2x) は ÷2 を忘れずに'],
+[2,'2^x','2^x/ln(2)',0,'aˣ の積分は aˣ÷ln a。','a = 2 を代入するだけ'],
+[2,'1/cos(x)^2','tan(x)',1,'tan x を微分すると？','答えは tan x そのもの'],
+[2,'1/sqrt(x)','2*sqrt(x)',0,'{x^(-1/2)} と書き直す。','−1/2+1 = 1/2、÷(1/2) は ×2'],
+[2,'1/x^3','-1/(2*x^2)',0,'{x^(-3)} と書き直す。','−3+1 = −2 で ÷(−2)'],
+[2,'(3*x-1)^4','(3*x-1)^5/15',2,'u = 3x−1、du = 3dx。','5乗で ÷5、さらに ÷3'],
+[3,'x*e^(x^2)','e^(x^2)/2',2,'u = x² とおく。','du = 2x dx だから 1/2 が付く'],
+[3,'2*x/(x^2+1)','ln(x^2+1)',2,'分母を u とおくと、分子は du そのもの。','f′/f の形 → ln|f|'],
+[3,'sin(x)^2','x/2-sin(2*x)/4',1,'半角公式 sin²x = (1−cos2x)÷2','cos2x の積分は sin2x÷2'],
+[3,'cos(x)^2','x/2+sin(2*x)/4',1,'半角公式 cos²x = (1+cos2x)÷2','cos2x の積分は sin2x÷2'],
+[3,'x*e^x','x*e^x-e^x',3,'f = x、g′ = eˣ として部分積分。','残りの積分は ∫eˣdx'],
+[3,'sin(x)*cos(x)','sin(x)^2/2',2,'u = sin x なら du = cos x dx。','u²÷2 の形になる'],
+[3,'e^x/(e^x+1)','ln(e^x+1)',2,'分母を u とおくと du = eˣdx。','f′/f の形 → ln|f|'],
+[3,'tan(x)','-ln(abs(cos(x)))',1,'tan x = sin x ÷ cos x、u = cos x。','−∫du/u の形'],
+[3,'x^2/(x+1)','x^2/2-x+ln(abs(x+1))',4,'分子を分母で割る。','x²÷(x+1) = x−1 あまり 1'],
+[3,'(x+1)*e^x','x*e^x',3,'部分積分でもできるけど…','{x*e^x} を微分してみよう'],
+[3,'cos(x)/sin(x)','ln(abs(sin(x)))',2,'分母を u とおくと du = cos x dx。','f′/f の形 → ln|f|'],
+[3,'1/(x*ln(x))','ln(abs(ln(x)))',2,'u = ln x とおく。','du = dx/x で ∫du/u'],
+[3,'sin(x)*e^(cos(x))','-e^(cos(x))',2,'u = cos x とおく。','du = −sin x dx'],
+[3,'1/(x^2-x)','ln(abs(x-1))-ln(abs(x))',4,'{1/(x-1)-1/x} に分解。','x(x−1) = x²−x を確認'],
+[3,'e^x*(e^x+1)^2','(e^x+1)^3/3',2,'u = eˣ+1 とおくと du = eˣdx。','u² の積分は u³÷3'],
+[4,'x*cos(x)','x*sin(x)+cos(x)',3,'f = x、g′ = cos x。','−∫sin x dx = +cos x'],
+[4,'ln(x)','x*ln(x)-x',3,'1·ln x と見て部分積分。','∫x·(1/x)dx = ∫1dx'],
+[4,'1/(x*(x+1))','ln(abs(x))-ln(abs(x+1))',4,'{1/x-1/(x+1)} に分解できる。','∫1/(x+1)dx = ln|x+1|'],
+[4,'x^2*e^x','(x^2-2*x+2)*e^x',3,'部分積分を2回くり返す。','1回目：x²eˣ − ∫2x·eˣdx'],
+[4,'x/sqrt(x+1)','2/3*(x+1)^(3/2)-2*sqrt(x+1)',2,'u = x+1 とおくと x = u−1。','(u−1)÷√u = u^(1/2) − u^(−1/2)'],
+[4,'sin(x)^3','-cos(x)+cos(x)^3/3',2,'sin³x = sin x(1−cos²x)、u = cos x。','∫(1−u²)(−du) を計算'],
+[4,'cos(x)^3','sin(x)-sin(x)^3/3',2,'cos³x = cos x(1−sin²x)、u = sin x。','∫(1−u²)du を計算'],
+[4,'tan(x)^2','tan(x)-x',1,'tan²x = 1/cos²x − 1','1/cos²x の積分は tan x'],
+[4,'x*e^(2*x)','x*e^(2*x)/2-e^(2*x)/4',3,'f = x、g′ = e^(2x)。','g = e^(2x)÷2 を使う'],
+[4,'x*sin(2*x)','-x*cos(2*x)/2+sin(2*x)/4',3,'f = x、g′ = sin2x。','g = −cos2x÷2 を使う'],
+[4,'ln(x)^2','x*ln(x)^2-2*x*ln(x)+2*x',3,'1·(ln x)² と見て部分積分。','途中で ∫ln x dx が出る'],
+[4,'x^3/(x^2+1)','x^2/2-ln(x^2+1)/2',4,'x³ = x(x²+1) − x と分ける。','残りは x÷(x²+1) の積分'],
+[4,'1/(x^2+3*x+2)','ln(abs(x+1))-ln(abs(x+2))',4,'分母 = (x+1)(x+2) と因数分解。','{1/(x+1)-1/(x+2)} に分解'],
+[4,'x^3*e^(x^2)','(x^2-1)*e^(x^2)/2',3,'x³ = x²·x、u = x² の置換と部分積分。','u e^u の積分は (u−1)e^u'],
+[5,'x^2*sin(x)','-x^2*cos(x)+2*x*sin(x)+2*cos(x)',3,'部分積分を2回。','途中で ∫2x·cos x dx が出てくる'],
+[5,'1/(x^2-1)','1/2*ln(abs((x-1)/(x+1)))',4,'{1/(x-1)-1/(x+1)} の 1/2 倍に分解。','ln|x−1| − ln|x+1| を 1/2 倍'],
+[5,'x*ln(x)','x^2/2*ln(x)-x^2/4',3,'f = ln x、g′ = x。','残りは −∫x/2 dx'],
+[5,'e^x*sin(x)','e^x*(sin(x)-cos(x))/2',3,'2回部分積分すると元の式が現れる。','I = eˣsin x − eˣcos x − I を解く'],
+[5,'e^x*cos(x)','e^x*(sin(x)+cos(x))/2',3,'2回部分積分すると元の式が現れる。','I = eˣcos x + eˣsin x − I を解く'],
+[5,'x^3*e^x','(x^3-3*x^2+6*x-6)*e^x',3,'部分積分を3回。','毎回 x の次数が1つ下がる'],
+[5,'x^2*e^(-x)','-(x^2+2*x+2)*e^(-x)',3,'g′ = e^(−x) の積分は −e^(−x)。','部分積分を2回'],
+[5,'e^(2*x)*sin(x)','e^(2*x)*(2*sin(x)-cos(x))/5',3,'2回部分積分すると元の式が現れる。','I = ½e^(2x)sin x − ¼e^(2x)cos x − ¼I'],
+[5,'sin(x)^2*cos(x)^2','x/8-sin(4*x)/32',1,'sin x cos x = sin2x÷2 で2乗。','sin²2x = (1−cos4x)÷2'],
+[5,'1/(x*(x+1)*(x+2))','ln(abs(x))/2-ln(abs(x+1))+ln(abs(x+2))/2',4,'{1/(2*x)-1/(x+1)+1/(2*(x+2))} に分解。','各項を ln の形に積分'],
+[1,'4*x^3','x^4',0,'x³ → x⁴÷4 に係数 4 をかける。','答えは x の4乗'],
+[1,'5*x^4-1','x^5-x',0,'−1 の積分は −x。','5x⁴ → 5x⁵÷5'],
+[1,'2*e^x+3','2*e^x+3*x',0,'定数 3 の積分は 3x。','eˣ の係数 2 はそのまま'],
+[1,'cos(x)-sin(x)','sin(x)+cos(x)',1,'cos → sin、sin → −cos。','−sin の積分は +cos'],
+[1,'1/x+2','ln(abs(x))+2*x',0,'1/x → ln|x|。','定数 2 → 2x'],
+[1,'x^2+x+1','x^3/3+x^2/2+x',0,'各項の次数を1つ上げて、その指数で割る。','x → x²/2'],
+[1,'3*sqrt(x)','2*x^(3/2)',0,'√x の積分は 2/3·x^(3/2)。','3 をかけて 2·x^(3/2)'],
+[1,'1/x^2+x','-1/x+x^2/2',0,'1/x² = x^(−2)。','−1/x と x²/2'],
+[2,'1/(2*x+1)^2','-1/(2*(2*x+1))',2,'u = 2x+1。','1/u² の積分は −1/u、さらに ÷2'],
+[2,'1/sqrt(2*x+1)','sqrt(2*x+1)',2,'u = 2x+1、du = 2dx。','1/√u の積分は 2√u、÷2 して √u'],
+[2,'e^(-x)','-e^(-x)',2,'u = −x とおくと dx = −du。','符号が反転する'],
+[2,'cos(x/2)','2*sin(x/2)',2,'u = x/2、dx = 2du。','sin(x/2) に 2 をかける'],
+[2,'1/cos(2*x)^2','tan(2*x)/2',2,'u = 2x、dx = du/2。','tan 2x を 2 で割る'],
+[2,'x^2+sin(x)','x^3/3-cos(x)',0,'x² → x³/3。','sin → −cos'],
+[2,'sqrt(3*x+1)','2/9*(3*x+1)^(3/2)',2,'u = 3x+1、du = 3dx。','u^(1/2) → 2/3·u^(3/2)、さらに ÷3'],
+[2,'3/(x+2)','3*ln(abs(x+2))',2,'u = x+2 とおく。','係数 3 はそのまま'],
+[3,'x/(x^2-1)','ln(abs(x^2-1))/2',2,'分母を u とおくと du = 2x dx。','f′/f の形で 1/2 倍'],
+[3,'(2*x+3)/(x^2+3*x+5)','ln(x^2+3*x+5)',2,'分子は分母の微分そのもの。','f′/f → ln|f|'],
+[3,'x*cos(x^2)','sin(x^2)/2',2,'u = x²、du = 2x dx。','cos u の積分は sin u'],
+[3,'x^2*e^(x^3)','e^(x^3)/3',2,'u = x³、du = 3x²dx。','1/3 が付く'],
+[3,'cos(x)*e^(sin(x))','e^(sin(x))',2,'u = sin x、du = cos x dx。','e^u の積分は e^u'],
+[3,'x*e^(-x^2)','-e^(-x^2)/2',2,'u = −x²、du = −2x dx。','−1/2 が付く'],
+[3,'ln(x)/x','ln(x)^2/2',2,'u = ln x、du = dx/x。','u の積分は u²/2'],
+[3,'1/(x*ln(x)^2)','-1/ln(x)',2,'u = ln x、du = dx/x。','1/u² の積分は −1/u'],
+[3,'sin(x)/cos(x)^3','1/(2*cos(x)^2)',2,'u = cos x、du = −sin x dx。','−∫u⁻³du = 1/(2u²)'],
+[3,'x/(x^2+1)^2','-1/(2*(x^2+1))',2,'u = x²+1、du = 2x dx。','1/u² の積分は −1/u'],
+[3,'(x+1)/(x^2+2*x+3)','ln(x^2+2*x+3)/2',2,'分母の微分は 2x+2 = 2(x+1)。','f′/f の 1/2 倍'],
+[3,'x^2/(x-1)','x^2/2+x+ln(abs(x-1))',4,'分子を分母で割る。','x²÷(x−1) = x+1 あまり 1'],
+[3,'x/(x+1)^2','ln(abs(x+1))+1/(x+1)',4,'x = (x+1) − 1 と分ける。','1/(x+1) − 1/(x+1)² になる'],
+[3,'e^x/(e^x+1)^2','-1/(e^x+1)',2,'u = eˣ+1、du = eˣdx。','1/u² の積分は −1/u'],
+[3,'cos(x)/(1+sin(x))^2','-1/(1+sin(x))',2,'u = 1+sin x、du = cos x dx。','1/u² の積分は −1/u'],
+[3,'x/sqrt(x^2+1)','sqrt(x^2+1)',2,'u = x²+1、du = 2x dx。','1/√u の積分は 2√u、÷2'],
+[3,'x*sqrt(x^2+1)','(x^2+1)^(3/2)/3',2,'u = x²+1、du = 2x dx。','√u の積分は 2/3·u^(3/2)、÷2'],
+[3,'ln(x)^2/x','ln(x)^3/3',2,'u = ln x。','u² の積分は u³/3'],
+[3,'sin(x)*cos(x)^3','-cos(x)^4/4',2,'u = cos x、du = −sin x dx。','−∫u³du'],
+[4,'ln(x+1)','(x+1)*ln(x+1)-x',3,'1·ln(x+1) と見て部分積分。','g = x+1 を選ぶと楽'],
+[4,'ln(x)/x^2','-(ln(x)+1)/x',3,'f = ln x、g′ = x⁻²。','残りは ∫x⁻²dx'],
+[4,'sqrt(x)*ln(x)','2/3*x^(3/2)*ln(x)-4/9*x^(3/2)',3,'f = ln x、g′ = √x。','残りは −(2/3)∫√x dx'],
+[4,'ln(x)/sqrt(x)','2*sqrt(x)*ln(x)-4*sqrt(x)',3,'f = ln x、g′ = x^(−1/2)。','g = 2√x を使う'],
+[4,'e^x*(sin(x)+cos(x))','e^x*sin(x)',1,'(eˣ sin x)′ を計算してみよう。','積の微分で eˣ sin x + eˣ cos x'],
+[4,'e^x*(x^2+2*x)','x^2*e^x',3,'(x²eˣ)′ を計算してみよう。','x²eˣ + 2x eˣ になる'],
+[4,'e^(2*x)/(e^x-1)','e^x+ln(abs(e^x-1))',2,'u = eˣ、du = eˣdx。','u/(u−1) = 1 + 1/(u−1)'],
+[4,'e^(2*x)/(e^x+1)','e^x-ln(e^x+1)',2,'u = eˣ とおくと dx = du/u。','u/(u+1) = 1 − 1/(u+1)'],
+[4,'(sin(x)+cos(x))/(sin(x)-cos(x))','ln(abs(sin(x)-cos(x)))',2,'分母の微分は cos x + sin x。','f′/f の形'],
+[4,'sin(2*x)/(1+sin(x)^2)','ln(1+sin(x)^2)',2,'分母の微分は 2 sin x cos x = sin2x。','f′/f の形'],
+[4,'sin(x)^2*cos(x)^3','sin(x)^3/3-sin(x)^5/5',2,'cos³x = cos x(1−sin²x)、u = sin x。','∫u²(1−u²)du'],
+[4,'1/(sin(x)*cos(x))','ln(abs(tan(x)))',2,'1/(sin x cos x) = (1/cos²x)÷tan x。','u = tan x、du = dx/cos²x'],
+[4,'1/(x^2-4)','ln(abs((x-2)/(x+2)))/4',4,'{1/(x-2)-1/(x+2)} の 1/4 倍に分解。','ln|x−2| − ln|x+2| を 1/4 倍'],
+[4,'x/(x+1)^3','-1/(x+1)+1/(2*(x+1)^2)',4,'x = (x+1) − 1 と分ける。','1/(x+1)² − 1/(x+1)³'],
+[4,'1/(x*(x^2+1))','ln(abs(x))-ln(x^2+1)/2',4,'{1/x-x/(x^2+1)} に分解。','x/(x²+1) は f′/f の形'],
+[4,'(x+3)/(x^2+x-2)','4/3*ln(abs(x-1))-1/3*ln(abs(x+2))',4,'分母 = (x−1)(x+2) と因数分解。','{4/(3*(x-1))-1/(3*(x+2))} に分解'],
+[4,'1/(x^2*(x+1))','-1/x-ln(abs(x))+ln(abs(x+1))',4,'{1/x^2-1/x+1/(x+1)} に分解。','各項を積分'],
+[4,'x*sqrt(x+1)','2/5*(x+1)^(5/2)-2/3*(x+1)^(3/2)',2,'u = x+1、x = u−1。','(u−1)√u = u^(3/2) − u^(1/2)'],
+[4,'e^(sqrt(x))/sqrt(x)','2*e^(sqrt(x))',2,'u = √x、du = dx/(2√x)。','e^u の積分は e^u、2 倍'],
+[5,'sin(x)^4','3*x/8-sin(2*x)/4+sin(4*x)/32',1,'sin²x = (1−cos2x)/2 を2乗する。','cos²2x にもう一度半角公式'],
+[5,'cos(x)^4','3*x/8+sin(2*x)/4+sin(4*x)/32',1,'cos²x = (1+cos2x)/2 を2乗する。','cos²2x にもう一度半角公式'],
+[5,'sin(x)*cos(2*x)','-cos(3*x)/6+cos(x)/2',1,'積和の公式で和に直す。','sin x cos 2x = (sin3x − sin x)/2'],
+[5,'sin(3*x)*cos(2*x)','-cos(5*x)/10-cos(x)/2',1,'積和の公式で和に直す。','sin3x cos2x = (sin5x + sin x)/2'],
+[5,'1/sin(x)','ln(abs(tan(x/2)))',2,'1/sin x = sin x/(1−cos²x)、u = cos x。','∫−du/(1−u²) を部分分数に'],
+[5,'1/cos(x)','ln(abs((1+sin(x))/cos(x)))',2,'1/cos x = cos x/(1−sin²x)、u = sin x。','∫du/(1−u²) を部分分数に'],
+[5,'x*tan(x)^2','x*tan(x)+ln(abs(cos(x)))-x^2/2',3,'tan²x = 1/cos²x − 1 と変形。','x/cos²x を部分積分（tan x の微分）'],
+[5,'tan(x)^3','tan(x)^2/2+ln(abs(cos(x)))',2,'tan³x = tan x(1/cos²x − 1)。','前半は u = tan x、後半は tan x の積分'],
+[5,'1/(1+cos(x))','tan(x/2)',1,'半角：1+cos x = 2cos²(x/2)。','1/cos² の積分は tan'],
+[5,'1/(1-cos(x))','-1/tan(x/2)',1,'半角：1−cos x = 2sin²(x/2)。','1/sin² の積分は −1/tan'],
+[5,'x*e^x*sin(x)','e^x*(x*sin(x)-x*cos(x)+cos(x))/2',3,'f = x、g = ∫eˣ sin x dx で部分積分。','g = eˣ(sin x − cos x)/2'],
+[5,'x*ln(x+1)','(x^2-1)/2*ln(x+1)-x^2/4+x/2',3,'f = ln(x+1)、g′ = x。','g = (x²−1)/2 を選ぶと楽'],
+[5,'ln(x)^3','x*ln(x)^3-3*x*ln(x)^2+6*x*ln(x)-6*x',3,'部分積分をくり返して次数を下げる。','∫(ln x)ⁿdx = x(ln x)ⁿ − n∫(ln x)ⁿ⁻¹dx'],
+[5,'x*e^x/(x+1)^2','e^x/(x+1)',3,'(eˣ/(x+1))′ を計算してみよう。','商の微分で eˣ·x/(x+1)² になる'],
+[5,'e^x*(1/x-1/x^2)','e^x/x',3,'(eˣ/x)′ を計算してみよう。','商の微分で eˣ(x−1)/x²'],
+[5,'1/(e^x+1)','x-ln(e^x+1)',2,'1 = (eˣ+1) − eˣ と分ける。','∫1dx − ∫eˣ/(eˣ+1)dx'],
+[5,'e^x/(e^(2*x)-1)','ln(abs((e^x-1)/(e^x+1)))/2',2,'u = eˣ、du = eˣdx。','1/(u²−1) の部分分数'],
+[5,'ln(x)/(x+1)^2','x*ln(x)/(x+1)-ln(x+1)',3,'f = ln x、g = −1/(x+1)。','残りは 1/(x(x+1)) の積分'],
+[5,'1/(x*(x-1)^2)','ln(abs(x))-ln(abs(x-1))-1/(x-1)',4,'{1/x-1/(x-1)+1/(x-1)^2} に分解。','各項を積分'],
+[5,'x^2/sqrt(x+1)','2/5*(x+1)^(5/2)-4/3*(x+1)^(3/2)+2*sqrt(x+1)',2,'u = x+1、x² = (u−1)²。','(u−1)²÷√u を展開'],
+[5,'1/(x*sqrt(x+1))','ln(abs((sqrt(x+1)-1)/(sqrt(x+1)+1)))',2,'u = √(x+1)、x = u²−1。','∫2/(u²−1)du を部分分数に'],
+[5,'e^(sqrt(x))','2*(sqrt(x)-1)*e^(sqrt(x))',3,'u = √x と置換して、部分積分。','∫2u·eᵘ du'],
+[5,'sin(sqrt(x))','2*sin(sqrt(x))-2*sqrt(x)*cos(sqrt(x))',3,'u = √x と置換して、部分積分。','∫2u·sin u du'],
+[5,'e^(-x)*cos(x)','e^(-x)*(sin(x)-cos(x))/2',3,'2回部分積分すると元の式が現れる。','I = e⁻ˣsin x − ∫… と進めて I を解く'],
+[5,'sqrt(x)/(sqrt(x)+1)','x-2*sqrt(x)+2*ln(sqrt(x)+1)',2,'u = √x と置換。','2u²/(u+1) = 2u − 2 + 2/(u+1)'],
+[5,'x^3*sqrt(x^2+1)','(x^2+1)^(5/2)/5-(x^2+1)^(3/2)/3',2,'u = x²+1、x² = u−1。','½∫(u−1)√u du'],
+[5,'x^5*e^(x^2)','e^(x^2)*(x^4-2*x^2+2)/2',3,'u = x² と置換して、部分積分。','½∫u²eᵘ du']];
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),cf=n=>n==1?'':n+'*';
+const G=[
+()=>{const a=ri(1,4),b=ri(1,5);return[1,`${cf(4*a)}x^3+${cf(2*b)}x`,`${cf(a)}x^4+${cf(b)}x^2`,0,'各項を xⁿ → xⁿ⁺¹÷(n+1) で。','x³ の係数 '+4*a+' は ÷4 される']},
+()=>{const k=ri(2,5);return[2,`e^(${k}*x)`,`e^(${k}*x)/${k}`,2,`u = ${k}x とおくと dx = du/${k}。`,`答えに 1/${k} を付ける`]},
+()=>{const k=ri(2,5);return[2,`cos(${k}*x)`,`sin(${k}*x)/${k}`,2,`u = ${k}x とおく。`,`sin(${k}x) を ${k} で割る`]},
+()=>{const a=ri(2,4),b=ri(1,5),n=ri(2,4);return[2,`(${a}*x+${b})^${n}`,`(${a}*x+${b})^${n+1}/${a*(n+1)}`,2,`u = ${a}x+${b}、du = ${a}dx。`,`指数は ${n+1} になり、÷${n+1} と ÷${a}`]},
+()=>{const a=ri(2,5),b=ri(1,5);return[2,`1/(${a}*x+${b})`,`ln(abs(${a}*x+${b}))/${a}`,2,`u = ${a}x+${b} とおく。`,`ln|u| に 1/${a} を付ける`]},
+()=>{const a=ri(1,4);return[3,`${cf(2*a)}x*e^(x^2)`,`${cf(a)}e^(x^2)`,2,'u = x² とおく。','du = 2x dx を作る']},
+()=>{const a=ri(1,4),b=ri(1,5);return[3,`${cf(2*a)}x/(x^2+${b})`,`${cf(a)}ln(x^2+${b})`,2,'分母を u とおく。','f′/f の形 → ln|f|']},
+()=>{const a=ri(1,4),n=ri(2,4);return[3,`x*(x^2+${a})^${n}`,`(x^2+${a})^${n+1}/${2*(n+1)}`,2,`u = x²+${a} とおく。`,'du = 2x dx で 1/2 が付く']},
+()=>{const a=ri(2,4);return[3,`sqrt(${a}*x+1)`,`2/${3*a}*(${a}*x+1)^(3/2)`,2,`u = ${a}x+1、du = ${a}dx。`,'u^(1/2) の積分は 2/3·u^(3/2)']},
+()=>{const k=ri(2,3);return[4,`x*e^(${k}*x)`,`x*e^(${k}*x)/${k}-e^(${k}*x)/${k*k}`,3,`f = x、g′ = e^(${k}x)。`,`g = e^(${k}x)÷${k}`]},
+()=>{const k=ri(2,3);return[4,`x*sin(${k}*x)`,`-x*cos(${k}*x)/${k}+sin(${k}*x)/${k*k}`,3,`f = x、g′ = sin${k}x。`,`g = −cos${k}x÷${k}`]},
+()=>{const n=ri(2,4);return[4,`x^${n}*ln(x)`,`x^${n+1}/${n+1}*ln(x)-x^${n+1}/${(n+1)*(n+1)}`,3,`f = ln x、g′ = x^${n}。`,`g = x^${n+1}÷${n+1}`]},
+()=>{const a=ri(1,3),b=a+ri(1,3);return[4,`1/((x+${a})*(x+${b}))`,`(ln(abs(x+${a}))-ln(abs(x+${b})))/${b-a}`,4,`差 ${b}−${a} = ${b-a} を使って部分分数に。`,`{1/(x+${a})-1/(x+${b})} の 1/${b-a} 倍`]},
+()=>{const k=ri(2,3);return[5,`x^2*e^(${k}*x)`,`e^(${k}*x)*(x^2/${k}-2*x/${k*k}+2/${k*k*k})`,3,`部分積分を2回。g′ = e^(${k}x)。`,`g = e^(${k}x)÷${k} を使う`]},
+()=>{const a=ri(1,3),b=ri(1,3),m=(c,v)=>c==1?v:c+'*'+v;return[5,`e^(${m(a,'x')})*sin(${m(b,'x')})`,`e^(${m(a,'x')})*(${cf(a)}sin(${m(b,'x')})-${cf(b)}cos(${m(b,'x')}))/${a*a+b*b}`,3,'2回部分積分すると元の式が現れる。','I = … − k·I の形にして I について解く']},
+()=>{const a=ri(1,2),b=a+ri(1,2),c=b+ri(1,2);return[5,`1/((x+${a})*(x+${b})*(x+${c}))`,`ln(abs(x+${a}))/${(b-a)*(c-a)}-ln(abs(x+${b}))/${(b-a)*(c-b)}+ln(abs(x+${c}))/${(c-a)*(c-b)}`,4,'A/(x+a) + B/(x+b) + C/(x+c) に部分分数分解。',`A は x = −${a} を代入して、他の2因数の逆数`]},
+()=>{const a=ri(1,3);return[4,`ln(x+${a})`,`(x+${a})*ln(x+${a})-x`,3,`1·ln(x+${a}) と見て部分積分。`,`g = x+${a} を選ぶと楽`]},
+()=>{const a=ri(2,4),n=ri(2,4);return[3,`x^2*(x^3+${a})^${n}`,`(x^3+${a})^${n+1}/${3*(n+1)}`,2,`u = x³+${a}、du = 3x²dx。`,`uⁿ → uⁿ⁺¹÷(n+1)、さらに ÷3`]},
+()=>{const a=ri(2,4),b=ri(1,4);return[2,`sin(${a}*x+${b})`,`-cos(${a}*x+${b})/${a}`,2,`u = ${a}x+${b}、du = ${a}dx。`,`−cos の前に 1/${a}`]}];
+const NP=[[1,"x^2+x","x^3/3+x^2/2",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{x^2} の積分は {x^3/3}"],[1,"3*x^2+2*x","x^3+x^2",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{3*x^2} の積分は {x^3}"],[1,"x^3-x","x^4/4-x^2/2",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{x^3} の積分は {x^4/4}"],[1,"4*x^3-3*x^2","x^4-x^3",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{4*x^3} の積分は {x^4}"],[1,"2*x+5","x^2+5*x",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{2*x} の積分は {x^2}"],[1,"6*x^2+6*x+1","2*x^3+3*x^2+x",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{6*x^2} の積分は {2*x^3}"],[1,"5*x^4+4*x^3+3*x^2","x^5+x^4+x^3",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{5*x^4} の積分は {x^5}"],[1,"x^2-4","x^3/3-4*x",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{x^2} の積分は {x^3/3}"],[1,"2*x^3+3*x^2-6*x","x^4/2+x^3-3*x^2",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{2*x^3} の積分は {x^4/2}"],[1,"x^4+x^2+1","x^5/5+x^3/3+x",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{x^4} の積分は {x^5/5}"],[1,"8*x^3-6*x^2+2*x","2*x^4-2*x^3+x^2",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{8*x^3} の積分は {2*x^4}"],[1,"3*x^2-6*x+3","x^3-3*x^2+3*x",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{3*x^2} の積分は {x^3}"],[1,"x-2","x^2/2-2*x",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{x} の積分は {x^2/2}"],[1,"9*x^2+4*x-1","3*x^3+2*x^2-x",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{9*x^2} の積分は {3*x^3}"],[1,"2*x^5+3*x^2","x^6/3+x^3",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{2*x^5} の積分は {x^6/3}"],[1,"7*x^6-5*x^4+x^2","x^7-x^5+x^3/3",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{7*x^6} の積分は {x^7}"],[1,"12*x^3+6*x^2+2*x","3*x^4+2*x^3+x^2",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{12*x^3} の積分は {3*x^4}"],[1,"4*x-3","2*x^2-3*x",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{4*x} の積分は {2*x^2}"],[1,"x^5-x^2","x^6/6-x^3/3",0,"各項ごとに xⁿ → xⁿ⁺¹÷(n+1)。","{x^5} の積分は {x^6/6}"],[1,"x^2","x^3/3",0,"xⁿ → xⁿ⁺¹÷(n+1) の公式。","指数は 2+1 = 3、分母も 3"],[1,"x^3","x^4/4",0,"xⁿ → xⁿ⁺¹÷(n+1) の公式。","指数は 3+1 = 4、分母も 4"],[1,"x^4","x^5/5",0,"xⁿ → xⁿ⁺¹÷(n+1) の公式。","指数は 4+1 = 5、分母も 5"],[1,"x^5","x^6/6",0,"xⁿ → xⁿ⁺¹÷(n+1) の公式。","指数は 5+1 = 6、分母も 6"],[1,"x^6","x^7/7",0,"xⁿ → xⁿ⁺¹÷(n+1) の公式。","指数は 6+1 = 7、分母も 7"],[1,"x^7","x^8/8",0,"xⁿ → xⁿ⁺¹÷(n+1) の公式。","指数は 7+1 = 8、分母も 8"],[1,"x^8","x^9/9",0,"xⁿ → xⁿ⁺¹÷(n+1) の公式。","指数は 8+1 = 9、分母も 9"],[1,"x^9","x^10/10",0,"xⁿ → xⁿ⁺¹÷(n+1) の公式。","指数は 9+1 = 10、分母も 10"],[1,"3","3*x",0,"定数の積分は「定数 × x」。","{3} → {3*x}"],[1,"5","5*x",0,"定数の積分は「定数 × x」。","{5} → {5*x}"],[1,"7","7*x",0,"定数の積分は「定数 × x」。","{7} → {7*x}"],[1,"6*x^2","2*x^3",0,"係数はそのまま外に出して、xⁿ を積分。","6÷3 = 2"],[1,"10*x^4","2*x^5",0,"係数はそのまま外に出して、xⁿ を積分。","10÷5 = 2"],[1,"12*x^3","3*x^4",0,"係数はそのまま外に出して、xⁿ を積分。","12÷4 = 3"],[1,"8*x^3","2*x^4",0,"係数はそのまま外に出して、xⁿ を積分。","8÷4 = 2"],[1,"15*x^2","5*x^3",0,"係数はそのまま外に出して、xⁿ を積分。","15÷3 = 5"],[1,"9*x^2","3*x^3",0,"係数はそのまま外に出して、xⁿ を積分。","9÷3 = 3"],[1,"18*x^5","3*x^6",0,"係数はそのまま外に出して、xⁿ を積分。","18÷6 = 3"],[1,"14*x^6","2*x^7",0,"係数はそのまま外に出して、xⁿ を積分。","14÷7 = 2"],[1,"20*x^4","4*x^5",0,"係数はそのまま外に出して、xⁿ を積分。","20÷5 = 4"],[1,"5*x^4","x^5",0,"係数はそのまま外に出して、xⁿ を積分。","5÷5 = 1"],[1,"16*x^3","4*x^4",0,"係数はそのまま外に出して、xⁿ を積分。","16÷4 = 4"],[1,"21*x^6","3*x^7",0,"係数はそのまま外に出して、xⁿ を積分。","21÷7 = 3"],[1,"10*x^9","x^10",0,"係数はそのまま外に出して、xⁿ を積分。","10÷10 = 1"],[1,"1/x^4","-1/(3*x^3)",0,"{x^(-4)} と書き直して公式を使う。","指数は −4+1 = −3、そこで割る"],[1,"1/x^5","-1/(4*x^4)",0,"{x^(-5)} と書き直して公式を使う。","指数は −5+1 = −4、そこで割る"],[1,"2/x^3","-1/x^2",0,"{x^(-3)} と書き直して公式を使う。","指数は −3+1 = −2、そこで割る"],[1,"3/x^4","-1/x^3",0,"{x^(-4)} と書き直して公式を使う。","指数は −4+1 = −3、そこで割る"],[1,"4/x^5","-1/x^4",0,"{x^(-5)} と書き直して公式を使う。","指数は −5+1 = −4、そこで割る"],[1,"5/x^2","-5/x",0,"{x^(-2)} と書き直して公式を使う。","指数は −2+1 = −1、そこで割る"],[1,"x^(-3)","-1/(2*x^2)",0,"負の指数でも公式は同じ。","−3+1 = −2 で ÷(−2)"],[1,"1/(2*x^2)","-1/(2*x)",0,"係数 1/2 を外に出す。","{1/x^2} の積分は {-1/x}"],[1,"2/x","2*ln(abs(x))",0,"係数 2 を外に出す。","1/x の積分は ln|x|"],[1,"1/x+x","ln(abs(x))+x^2/2",0,"項ごとに積分。","1/x → ln|x|、x → x²/2"],[1,"1/x-1/x^2","ln(abs(x))+1/x",0,"項ごとに。{1/x^2} = {x^(-2)}","−1/x² の積分は +1/x"],[1,"(x+1)/x","x+ln(abs(x))",0,"分子を分けて {1+1/x} に。","1 → x、1/x → ln|x|"],[1,"(x^2+1)/x^2","x-1/x",0,"分子を分けて {1+1/x^2}。","{1/x^2} の積分は {-1/x}"],[1,"(x^3+x)/x^2","x^2/2+ln(abs(x))",0,"分子を分けて {x+1/x}。","x → x²/2、1/x → ln|x|"],[1,"(x+1)/x^2","ln(abs(x))-1/x",0,"分子を分けて {1/x+1/x^2}。","1/x² の積分は −1/x"],[1,"(2*x^2-1)/x^2","2*x+1/x",0,"分子を分けて {2-1/x^2}。","−1/x² の積分は +1/x"],[1,"cos(x)","sin(x)",0,"cos x の積分は sin x。","そのまま答えになる"],[1,"2*sin(x)","-2*cos(x)",0,"係数 2 は外に出す。","sin x の積分は −cos x"],[1,"sin(x)+cos(x)","-cos(x)+sin(x)",0,"項ごとに積分。","sin → −cos、cos → sin"],[1,"3*cos(x)-sin(x)","3*sin(x)+cos(x)",0,"項ごとに積分。","−sin x の積分は +cos x"],[1,"e^x","e^x",0,"eˣ は積分しても eˣ。","そのまま答えになる"],[1,"2*e^x","2*e^x",0,"係数 2 は外に出す。","eˣ は変わらない"],[1,"e^x+x","e^x+x^2/2",0,"項ごとに積分。","x の積分は x²/2"],[1,"x+sin(x)","x^2/2-cos(x)",0,"項ごとに積分。","sin x の積分は −cos x"],[1,"4*cos(x)","4*sin(x)",0,"係数 4 は外に出す。","cos x の積分は sin x"],[1,"sin(x)-e^x","-cos(x)-e^x",0,"項ごとに積分。","−eˣ の積分は −eˣ"],[1,"3/cos(x)^2","3*tan(x)",0,"1/cos²x の積分は tan x。","係数 3 はそのまま"],[1,"x^2+cos(x)","x^3/3+sin(x)",0,"項ごとに積分。","x² → x³/3、cos → sin"],[1,"2*e^x+3*x^2","2*e^x+x^3",0,"項ごとに積分。","3x² の積分は x³"],[1,"sin(x)+x^3","-cos(x)+x^4/4",0,"項ごとに積分。","x³ の積分は x⁴/4"],[1,"e^x+1/x","e^x+ln(abs(x))",0,"項ごとに積分。","1/x の積分は ln|x|"],[1,"1/cos(x)^2+1","tan(x)+x",0,"項ごとに積分。","1/cos²x → tan x、1 → x"],[1,"x*(x+1)","x^3/3+x^2/2",0,"展開すると {x^2+x}。","x² → x³/3、x → x²/2"],[1,"(x+1)*(x-1)","x^3/3-x",0,"展開すると {x^2-1}。","定数 −1 の積分は −x"],[1,"(x+2)*(x-2)","x^3/3-4*x",0,"展開すると {x^2-4}。","定数 −4 の積分は −4x"],[1,"x*(2*x-1)","2*x^3/3-x^2/2",0,"展開すると {2*x^2-x}。","2x² → 2x³/3"],[1,"(x+1)^2","x^3/3+x^2+x",0,"展開すると {x^2+2*x+1}。","2x の積分は x²"],[1,"(x-1)^2","x^3/3-x^2+x",0,"展開すると {x^2-2*x+1}。","−2x の積分は −x²"],[1,"x*(x^2+3)","x^4/4+3*x^2/2",0,"展開すると {x^3+3*x}。","3x の積分は 3x²/2"],[1,"(x+1)*(x+2)","x^3/3+3*x^2/2+2*x",0,"展開すると {x^2+3*x+2}。","3x の積分は 3x²/2"],[2,"e^(x/2)","2*e^(x/2)",2,"u = x/2 とおくと dx = 2du。","答えに 2 を掛ける"],[2,"sin(x/3)","-3*cos(x/3)",2,"u = x/3 とおくと dx = 3du。","−cos(x/3) に 3 を掛ける"],[2,"1/(x+3)^2","-1/(x+3)",2,"{(x+3)^(-2)} と見て、u = x+3。","−2+1 = −1 なので ÷(−1)"],[2,"1/(x-1)^3","-1/(2*(x-1)^2)",2,"u = x−1 とおく。{(x-1)^(-3)} の積分。","−3+1 = −2、÷(−2)"],[2,"1/sqrt(x+4)","2*sqrt(x+4)",2,"u = x+4 とおく。","{x^(-1/2)} の積分は {2*sqrt(x)}"],[2,"x*sqrt(x)","2*x^(5/2)/5",0,"{x*sqrt(x)} = {x^(3/2)} と指数をまとめる。","3/2+1 = 5/2。÷(5/2) は ×2/5"],[2,"1/(x*sqrt(x))","-2/sqrt(x)",0,"{x^(-3/2)} とまとめる。","−3/2+1 = −1/2。÷(−1/2) は ×(−2)"],[2,"3^x","3^x/ln(3)",0,"aˣ の積分は aˣ÷ln a。","a = 3 を代入するだけ"],[2,"2^x*3^x","6^x/ln(6)",0,"底をまとめると {2^x*3^x} = {6^x}。","aˣ の積分は aˣ÷ln a"],[2,"1/sin(x)^2","-cot(x)",1,"cot x を微分すると？","答えは −cot x"],[2,"(e^x+1)^2","e^(2*x)/2+2*e^x+x",0,"まず展開しよう。","{e^(2*x)+2*e^x+1} を項ごとに積分"],[2,"(sin(x)+cos(x))^2","x-cos(2*x)/2",1,"展開すると sin²x+cos²x = 1 が使える。","{1+2*sin(x)*cos(x)} = {1+sin(2*x)}"],[2,"(x^2+1)^2","x^5/5+2*x^3/3+x",0,"展開してから項ごとに。","展開すると {x^4+2*x^2+1}"],[2,"e^(2*x+1)","e^(2*x+1)/2",2,"u = 2x+1、du = 2dx。","eᵘ の積分に ÷2"],[2,"x^(1/3)","3*x^(4/3)/4",0,"指数に 1 を足す：1/3+1 = 4/3。","÷(4/3) は ×3/4"],[2,"sqrt(x)+1/sqrt(x)","2*x^(3/2)/3+2*sqrt(x)",0,"{x^(1/2)+x^(-1/2)} と書く。","各項で公式を使う"],[2,"e^x*e^(2*x)","e^(3*x)/3",2,"指数をまとめると {e^(3*x)}。","e^(3x) の積分は ÷3"],[2,"sqrt(x)*(x+1)","2*x^(5/2)/5+2*x^(3/2)/3",0,"展開して {x^(3/2)+x^(1/2)}。","各項で指数に 1 を足して割る"],[3,"x/(x^2+1)","ln(x^2+1)/2",2,"分母を u とおくと du = 2x dx。","分子の x は du の半分"],[3,"x^2/(x^3+1)","ln(abs(x^3+1))/3",2,"分母 u = x³+1、du = 3x² dx。","1/3 を付けて ln|u|"],[3,"x^3/(x^4+1)","ln(x^4+1)/4",2,"分母 u = x⁴+1、du = 4x³ dx。","1/4 を付けて ln|u|"],[3,"cos(x)/(1+sin(x))","ln(abs(1+sin(x)))",2,"分母 u = 1+sin x とおく。","du = cos x dx で f′/f の形"],[3,"sin(x)^2*cos(x)","sin(x)^3/3",2,"u = sin x、du = cos x dx。","∫u² du = u³/3"],[3,"tan(x)/cos(x)^2","tan(x)^2/2",2,"u = tan x なら du = dx/cos²x。","∫u du = u²/2"],[3,"x*(x+1)^5","(x+1)^7/7-(x+1)^6/6",2,"u = x+1 とおくと x = u−1。","(u−1)u⁵ = u⁶ − u⁵ を積分"],[3,"e^x*sqrt(e^x+1)","2*(e^x+1)^(3/2)/3",2,"u = eˣ+1、du = eˣ dx。","{x^(1/2)} の積分は 2/3·{x^(3/2)}"],[3,"e^x/(e^x+2)","ln(e^x+2)",2,"分母を u とおくと du = eˣ dx。","f′/f の形 → ln|f|"],[3,"cos(x)/sqrt(sin(x))","2*sqrt(sin(x))",2,"u = sin x とおく。","{x^(-1/2)} の積分は {2*sqrt(x)}"],[3,"sin(x)/(2+cos(x))","-ln(2+cos(x))",2,"分母 u = 2+cos x、du = −sin x dx。","−∫du/u"],[3,"x*e^(-x)","-x*e^(-x)-e^(-x)",3,"f = x、g′ = e^(−x) として部分積分。","g = −e^(−x)"],[4,"x*cos(x)+sin(x)","x*sin(x)",5,"{x*sin(x)} を微分してみよう。","積の微分：(x·sin x)′ = sin x + x cos x"],[4,"2*x*ln(x)+x","x^2*ln(x)",5,"{x^2*ln(x)} を微分するとどうなる？","(x²·ln x)′ = 2x ln x + x"],[4,"(1-ln(x))/x^2","ln(x)/x",5,"商の微分 (f/g)′ の形に見えない？","{ln(x)/x} を微分してみよう"],[4,"(x*cos(x)-sin(x))/x^2","sin(x)/x",5,"商の微分 (f/g)′ = (f′g − fg′)/g² の形。","f = sin x、g = x で確かめよう"],[4,"sin(2*x)*e^(sin(x)^2)","e^(sin(x)^2)",6,"{sin(x)^2} をかたまりとして見る。","それを微分すると {sin(2*x)} になる"],[4,"sin(x)*cos(x)/sqrt(1+sin(x)^2)","sqrt(1+sin(x)^2)",6,"ルートの中身 u = 1+sin²x。","du = 2 sin x cos x dx"],[4,"cos(2*x)/(sin(x)+cos(x))","sin(x)+cos(x)",7,"cos 2x = cos²x − sin²x を因数分解。","(cos x − sin x)(cos x + sin x) で約分できる"],[4,"cos(2*x)/(cos(x)-sin(x))","sin(x)-cos(x)",7,"cos 2x = cos²x − sin²x を因数分解。","(cos x − sin x)(cos x + sin x) で約分できる"],[4,"sin(x)^2/(1+cos(x))","x-sin(x)",7,"sin²x = 1 − cos²x = (1−cos x)(1+cos x)。","約分すると {1-cos(x)}"],[4,"cos(x)^2/(1-sin(x))","x-cos(x)",7,"cos²x = 1 − sin²x = (1−sin x)(1+sin x)。","約分すると {1+sin(x)}"],[4,"x/sin(x)^2","-x*cot(x)+ln(abs(sin(x)))",3,"f = x、g′ = 1/sin²x として部分積分。","g = −cot x。残りは ∫cot x dx"],[4,"x/cos(x)^2","x*tan(x)+ln(abs(cos(x)))",3,"f = x、g′ = 1/cos²x として部分積分。","g = tan x。残りは −∫tan x dx"],[4,"1/cos(x)^4","tan(x)+tan(x)^3/3",1,"1/cos⁴x = (1/cos²x)·(1+tan²x)。","u = tan x、du = dx/cos²x"],[4,"tan(x)/cos(x)^3","1/(3*cos(x)^3)",2,"1/cos x = sec x の微分は sec x·tan x。","u = sec x なら ∫u² du"],[4,"sin(x)^3*cos(x)^2","-cos(x)^3/3+cos(x)^5/5",2,"sin³x = sin x·(1−cos²x)。","u = cos x、du = −sin x dx"],[4,"sin(x)^5","-cos(x)+2*cos(x)^3/3-cos(x)^5/5",2,"sin⁵x = sin x·(1−cos²x)²。","u = cos x、du = −sin x dx"],[4,"x^3/sqrt(x^2+1)","(x^2+1)^(3/2)/3-sqrt(x^2+1)",2,"u = x²+1、x² = u−1。","x³dx = (u−1)·du/2"],[4,"(x^2+2*x)/(x+1)^2","x^2/(x+1)",5,"商の微分の形かも？ {x^2/(x+1)} を微分してみよう。","(x²/(x+1))′ = (x²+2x)/(x+1)²"],[4,"1/(x^2-9)","ln(abs((x-3)/(x+3)))/6",4,"分母を (x−3)(x+3) に因数分解。","{1/(x-3)-1/(x+3)} の 1/6 倍に部分分数分解"],[4,"1/(x^4-x^2)","ln(abs((x-1)/(x+1)))/2+1/x",4,"分母を x²(x−1)(x+1) に。まず {1/(x^2-1)-1/x^2} と分ける。","{1/(x^2-1)} は (x−1)(x+1) で部分分数"],[4,"ln(x^2)","2*x*ln(abs(x))-2*x",7,"まず ln(x²) = 2 ln|x| と変形。","∫ln|x| dx = x ln|x| − x"],[4,"ln(sqrt(x))","(x*ln(x)-x)/2",7,"ln√x = ½ ln x と変形。","∫ln x dx = x ln x − x"],[4,"ln((x+1)/x)","(x+1)*ln(x+1)-x*ln(x)",7,"ln(a/b) = ln a − ln b と分ける。","それぞれ ∫ln(x+c) dx は (x+c)ln(x+c) − x"],[4,"cos(ln(x))/x","sin(ln(x))",6,"u = ln x とおく。","du = dx/x"],[4,"abs(x)","x*abs(x)/2",7,"場合分けする代わりに {x*abs(x)} を微分してみよう。","(x|x|)′ = 2|x| になる"],[4,"x/abs(x)","abs(x)",7,"x/|x| は x>0 で 1、x<0 で −1。","|x| を微分した形そのもの"],[4,"1/(sqrt(x+2)+sqrt(x))","((x+2)^(3/2)-x^(3/2))/3",7,"分母を有理化：(√(x+2)−√x) を掛ける。","分母が (x+2)−x = 2 になる"],[4,"1/(sqrt(x+3)+sqrt(x))","2*((x+3)^(3/2)-x^(3/2))/9",7,"分母を有理化：(√(x+3)−√x) を掛ける。","分母が (x+3)−x = 3 になる"],[4,"1/(sqrt(x+4)+sqrt(x))","((x+4)^(3/2)-x^(3/2))/6",7,"分母を有理化：(√(x+4)−√x) を掛ける。","分母が (x+4)−x = 4 になる"],[4,"1/(sqrt(x+1)-sqrt(x))","2*((x+1)^(3/2)+x^(3/2))/3",7,"分母を有理化：(√(x+1)+√x) を掛ける。","分母が (x+1)−x = 1 になる"],[4,"1/(sqrt(x+2)-sqrt(x))","((x+2)^(3/2)+x^(3/2))/3",7,"分母を有理化：(√(x+2)+√x) を掛ける。","分母が (x+2)−x = 2 になる"],[4,"1/(1+sqrt(x))","2*sqrt(x)-2*ln(1+sqrt(x))",2,"u = √x とおくと dx = 2u du。","2u/(1+u) = 2 − 2/(1+u)"],[4,"1/(sqrt(x)*(1+sqrt(x)))","2*ln(1+sqrt(x))",2,"u = 1+√x とおくと du = dx/(2√x)。","∫2 du/u"],[4,"cos(3*x)*cos(x)","sin(4*x)/8+sin(2*x)/4",7,"積和公式：cos A cos B = ½[cos(A+B)+cos(A−B)]。","{cos(4*x)+cos(2*x)} の 1/2 倍"],[4,"sin(3*x)*sin(x)","sin(2*x)/4-sin(4*x)/8",7,"積和公式：sin A sin B = −½[cos(A+B)−cos(A−B)]。","{cos(2*x)-cos(4*x)} の 1/2 倍"],[5,"e^x*(x^3+3*x^2)","x^3*e^x",5,"(eˣ·f)′ = eˣ(f + f′) の形。f は何だろう？","f = x³ のとき f′ = 3x²"],[5,"e^x*(cos(x)-sin(x))","e^x*cos(x)",5,"(eˣ·f)′ = eˣ(f + f′) の形。","f = cos x なら f′ = −sin x"],[5,"e^x*(tan(x)+1/cos(x)^2)","e^x*tan(x)",5,"(eˣ·f)′ = eˣ(f + f′) の形。","tan x の微分は {1/cos(x)^2}"],[5,"e^x*(ln(x)+1/x)","e^x*ln(x)",5,"(eˣ·f)′ = eˣ(f + f′) の形。","ln x の微分は {1/x}"],[5,"e^x*(sqrt(x)+1/(2*sqrt(x)))","e^x*sqrt(x)",5,"(eˣ·f)′ = eˣ(f + f′) の形。","√x の微分は {1/(2*sqrt(x))}"],[5,"e^x*(1/cos(x)+sin(x)/cos(x)^2)","e^x/cos(x)",5,"(eˣ·f)′ = eˣ(f + f′) の形。","f = 1/cos x の微分は {sin(x)/cos(x)^2}"],[5,"e^(2*x)*(2*sin(x)+cos(x))","e^(2*x)*sin(x)",5,"(e^(2x)·f)′ = e^(2x)(2f + f′) の形。","f = sin x なら 2f + f′ = 2 sin x + cos x"],[5,"e^(2*x)*(2*cos(x)-sin(x))","e^(2*x)*cos(x)",5,"(e^(2x)·f)′ = e^(2x)(2f + f′) の形。","f = cos x なら 2f + f′ = 2 cos x − sin x"],[5,"e^(2*x)*(2*x+1)","x*e^(2*x)",5,"(e^(2x)·f)′ = e^(2x)(2f + f′) の形。","f = x なら 2f + f′ = 2x + 1"],[5,"e^(2*x)*(2*x^2+2*x)","x^2*e^(2*x)",5,"(e^(2x)·f)′ = e^(2x)(2f + f′) の形。","f = x² なら 2f + f′ = 2x² + 2x"],[5,"e^(2*x)*(2*ln(x)+1/x)","e^(2*x)*ln(x)",5,"(e^(2x)·f)′ = e^(2x)(2f + f′) の形。","f = ln x なら 2f + f′ = 2 ln x + 1/x"],[5,"e^(-x)*(cos(x)-sin(x))","e^(-x)*sin(x)",5,"(e^(−x)·f)′ = e^(−x)(f′ − f) の形。","f = sin x なら f′ − f = cos x − sin x"],[5,"e^(-x)*(1-x)","x*e^(-x)",5,"(e^(−x)·f)′ = e^(−x)(f′ − f) の形。","f = x なら f′ − f = 1 − x"],[5,"e^(3*x)*(3*x^2+2*x)","x^2*e^(3*x)",5,"(e^(3x)·f)′ = e^(3x)(3f + f′) の形。","f = x² なら 3f + f′ = 3x² + 2x"],[5,"e^x*(x^2+1)/(x+1)^2","e^x*(x-1)/(x+1)",5,"eˣ·f の形で f = (x−1)/(x+1) を試そう。","f′ = 2/(x+1)²。f + f′ を通分してみる"],[5,"e^x*(1+sin(x))/(1+cos(x))","e^x*tan(x/2)",5,"eˣ(f + f′) の形かも。(1+sin x)/(1+cos x) を2つに分けよう。","f = tan(x/2) = sin x/(1+cos x) のとき f′ = 1/(1+cos x)"],[5,"(2*x^2+1)*e^(x^2)","x*e^(x^2)",5,"{x*e^(x^2)} を微分してみよう。","積の微分：e^(x²) + x·2x·e^(x²)"],[5,"(2*x*sin(x)+cos(x))*e^(x^2)","e^(x^2)*sin(x)",5,"{e^(x^2)*sin(x)} を微分してみよう。","積の微分：2x e^(x²) sin x + e^(x²) cos x"],[5,"2*x*(1+x^2)*e^(x^2)","x^2*e^(x^2)",5,"{x^2*e^(x^2)} を微分してみよう。","積の微分：2x e^(x²) + x²·2x e^(x²)"],[5,"ln(x)^2+2*ln(x)","x*ln(x)^2",5,"(x·f)′ = f + x·f′ の形に見えない？","f = (ln x)² のとき x·f′ = 2 ln x"],[5,"(-x*sin(x)-cos(x))/x^2","cos(x)/x",5,"商の微分 (f/g)′ = (f′g − fg′)/g² の形。","f = cos x、g = x で確かめよう"],[5,"(x/cos(x)^2-tan(x))/x^2","tan(x)/x",5,"商の微分 (f/g)′ の形。","f = tan x、g = x。f′ = {1/cos(x)^2}"],[5,"e^x*(x-2)/x^3","e^x/x^2",5,"分母が x³ ならもとは x²？ {e^x/x^2} を微分してみよう。","(eˣ/x²)′ = eˣ(x − 2)/x³"],[5,"(1-x^2)/(x^2+1)^2","x/(x^2+1)",5,"分母が2乗なので商の微分かも。{x/(x^2+1)} を微分してみよう。","(x/(x²+1))′ = (1 − x²)/(x²+1)²"],[5,"(2-x^2)/(x^2+2)^2","x/(x^2+2)",5,"分母が2乗なので商の微分かも。{x/(x^2+2)} を微分してみよう。","(x/(x²+2))′ = (2 − x²)/(x²+2)²"],[5,"(3-x^2)/(x^2+3)^2","x/(x^2+3)",5,"分母が2乗なので商の微分かも。{x/(x^2+3)} を微分してみよう。","(x/(x²+3))′ = (3 − x²)/(x²+3)²"],[5,"(4-x^2)/(x^2+4)^2","x/(x^2+4)",5,"分母が2乗なので商の微分かも。{x/(x^2+4)} を微分してみよう。","(x/(x²+4))′ = (4 − x²)/(x²+4)²"],[5,"1/(x^2+1)^(3/2)","x/sqrt(x^2+1)",5,"{x/sqrt(x^2+1)} を微分してみよう。","(x/√(x²+1))′ = 1/(x²+1)^(3/2)"],[5,"1/(1-x^2)^(3/2)","x/sqrt(1-x^2)",5,"{x/sqrt(1-x^2)} を微分してみよう。","(x/√(1−x²))′ = 1/(1−x²)^(3/2)"],[5,"1/(x^2-1)^(3/2)","-x/sqrt(x^2-1)",5,"{x/sqrt(x^2-1)} を微分すると符号が逆になる。","(x/√(x²−1))′ = −1/(x²−1)^(3/2)"],[5,"x^2/(x*cos(x)-sin(x))^2","(x*sin(x)+cos(x))/(x*cos(x)-sin(x))",5,"分母の形から商の微分 (N/D)′ を逆算。D = x cos x − sin x。","D′ = −x sin x。N = x sin x + cos x を試す"],[5,"1/(x^2*sqrt(x^2+1))","-sqrt(x^2+1)/x",5,"{sqrt(x^2+1)/x} を微分してみよう。","商の微分で −1/(x²√(x²+1)) になる"],[5,"e^x*(x-1)^2/(x^2+1)^2","e^x/(x^2+1)",5,"{e^x/(x^2+1)} を商の微分で調べよう。","(eˣ/(x²+1))′ = eˣ(x²+1−2x)/(x²+1)²"],[5,"(1-1/x^2)*e^(x+1/x)","e^(x+1/x)",6,"指数の {x+1/x} をかたまりと見る。","それを微分すると {1-1/x^2}"],[5,"(1+1/x^2)*cos(x-1/x)","sin(x-1/x)",6,"cos の中身 {x-1/x} をかたまりと見る。","それを微分すると {1+1/x^2}"],[5,"(1-1/x^2)/sqrt(x+1/x)","2*sqrt(x+1/x)",6,"ルートの中身 {x+1/x} をかたまりと見る。","それを微分すると {1-1/x^2}"],[5,"(1-1/x^2)/(x+1/x)","ln(abs(x+1/x))",6,"分母 {x+1/x} をかたまりと見る。","分子は分母の微分 → f′/f の形"],[5,"(x^2-1)/(x^4+x^2+1)","ln(abs((x^2-x+1)/(x^2+x+1)))/2",7,"分子分母を x² で割ってみよう。","{x^2+1+1/x^2} = {(x+1/x)^2-1}。u = x+1/x とおくと ∫du/(u²−1)"],[5,"x^x*(1+ln(x))","x^x",5,"{x^x} は微分できる？ 対数をとると x ln x。","(xˣ)′ = xˣ(ln x + 1)"],[5,"x^(x^2+1)*(1+2*ln(x))","x^(x^2)",5,"{x^(x^2)} を微分してみよう。","(x^(x²))′ = x^(x²)·(2x ln x + x)"],[5,"x^(sin(x))*(sin(x)/x+cos(x)*ln(x))","x^(sin(x))",5,"{x^(sin(x))} = {e^(sin(x)*ln(x))} と見て微分。","指数 sin x·ln x の微分は {cos(x)*ln(x)+sin(x)/x}"],[5,"x^(1/x)*(1-ln(x))/x^2","x^(1/x)",5,"{x^(1/x)} = {e^(ln(x)/x)} と見て微分。","指数 ln x/x の微分は {(1-ln(x))/x^2}"],[5,"e^(x+e^x)","e^(e^x)",6,"{e^(x+e^x)} = {e^x*e^(e^x)} と分ける。","u = eˣ とおくと ∫eᵘ du"],[5,"e^(2*x+e^x)","(e^x-1)*e^(e^x)",6,"{e^(2*x)*e^(e^x)} と分けて u = eˣ とおく。","∫u·eᵘ du を部分積分"],[5,"ln(ln(x))/x","ln(x)*(ln(ln(x))-1)",6,"u = ln x とおくと du = dx/x。","∫ln u du = u ln u − u"],[5,"cos(x)*ln(1+sin(x))","(1+sin(x))*ln(1+sin(x))-sin(x)",6,"u = 1+sin x とおくと du = cos x dx。","∫ln u du = u ln u − u"],[5,"e^x*ln(1+e^x)","(1+e^x)*ln(1+e^x)-e^x",6,"u = 1+eˣ とおくと du = eˣ dx。","∫ln u du = u ln u − u"],[5,"1/(sin(x)^2*cos(x)^2)","tan(x)-cot(x)",7,"分子の 1 を sin²x + cos²x に置き換える。","{1/cos(x)^2+1/sin(x)^2} と2つに分かれる"],[5,"cos(2*x)/(sin(x)^2*cos(x)^2)","-cot(x)-tan(x)",7,"分子 cos 2x = cos²x − sin²x と分ける。","{1/sin(x)^2-1/cos(x)^2} になる"],[5,"sin(3*x)/sin(x)","x+sin(2*x)",7,"3倍角：sin 3x = 3 sin x − 4 sin³x。","約分すると {3-4*sin(x)^2} = {1+2*cos(2*x)}"],[5,"cos(3*x)/cos(x)","sin(2*x)-x",7,"3倍角：cos 3x = 4cos³x − 3cos x。","約分すると {4*cos(x)^2-3} = {2*cos(2*x)-1}"],[5,"sin(4*x)/sin(x)","2*sin(3*x)/3+2*sin(x)",7,"sin 4x = 2 sin 2x cos 2x = 4 sin x cos x cos 2x。","約分して {4*cos(x)*cos(2*x)}。積和公式で {2*cos(3*x)+2*cos(x)}"],[5,"(1-cos(x))/sin(x)","-2*ln(abs(cos(x/2)))",7,"半角：1−cos x = 2sin²(x/2)、sin x = 2sin(x/2)cos(x/2)。","約分すると {tan(x/2)}"],[5,"(1+cos(x))/sin(x)","2*ln(abs(sin(x/2)))",7,"半角：1+cos x = 2cos²(x/2)、sin x = 2sin(x/2)cos(x/2)。","約分すると {cos(x/2)/sin(x/2)}"],[5,"cos(x)/(1+cos(x))","x-tan(x/2)",7,"分子を (1+cos x) − 1 と書き換える。","{1-1/(1+cos(x))}。1/(1+cos x) は半角で 1/(2cos²(x/2))"],[5,"sin(x)/(sin(x)-cos(x))","x/2+ln(abs(sin(x)-cos(x)))/2",5,"分子を (sin x − cos x) と (sin x + cos x) で表そう。","sin x = ½[(sin x − cos x) + (sin x + cos x)]。後者は分母の微分"],[5,"cos(x)/(sin(x)-cos(x))","ln(abs(sin(x)-cos(x)))/2-x/2",5,"分子を (sin x − cos x) と (sin x + cos x) で表そう。","cos x = ½[(sin x + cos x) − (sin x − cos x)]。前者は分母の微分"],[5,"cos(x)/(sin(x)+cos(x))","x/2+ln(abs(sin(x)+cos(x)))/2",5,"分子を (sin x + cos x) と (cos x − sin x) で表そう。","cos x = ½[(sin x + cos x) + (cos x − sin x)]。後者は分母の微分"],[5,"cos(x)/(cos(x)-sin(x))","x/2-ln(abs(cos(x)-sin(x)))/2",5,"分子を (cos x − sin x) と (cos x + sin x) で表そう。","cos x = ½[(cos x − sin x) + (cos x + sin x)]。後者は分母の微分の −1 倍"],[5,"1/sin(x)^4","-cot(x)-cot(x)^3/3",7,"1/sin⁴x = (1/sin²x)(1+cot²x) と分ける。","u = cot x、du = −dx/sin²x"],[5,"1/cos(x)^6","tan(x)+2*tan(x)^3/3+tan(x)^5/5",7,"1/cos⁶x = (1/cos²x)(1+tan²x)²。","u = tan x、du = dx/cos²x"],[5,"tan(x)^3/cos(x)","1/(3*cos(x)^3)-1/cos(x)",6,"tan x/cos x は 1/cos x の微分。u = 1/cos x とおく。","tan²x = u² − 1。∫(u²−1) du"],[5,"1/cos(x)^3","(tan(x)/cos(x)+ln(abs(1/cos(x)+tan(x))))/2",3,"部分積分：f = 1/cos x、g′ = 1/cos²x。","もう一度部分積分すると、もとの積分が現れる。I について解こう"],[5,"(x+sin(x))/(1+cos(x))","x*tan(x/2)",5,"分子を分けて {x/(1+cos(x))+sin(x)/(1+cos(x))}。","半角で {x/(2*cos(x/2)^2)+tan(x/2)}。積の微分 (x·tan(x/2))′ と一致"],[5,"x/(1-cos(x))","-x*cot(x/2)+2*ln(abs(sin(x/2)))",3,"1−cos x = 2sin²(x/2)。部分積分しよう。","f = x、g′ = {1/(2*sin(x/2)^2)}、g = −cot(x/2)"],[5,"1/(x*(x^3+1))","ln(abs(x))-ln(abs(x^3+1))/3",6,"分子分母に {x^2} を掛けると u = x^3 が見えてくる。","du = 3x^2dx。1/(u(u+1)) = 1/u − 1/(u+1) に部分分数"],[5,"1/(x*(x^4+1))","ln(abs(x))-ln(abs(x^4+1))/4",6,"分子分母に {x^3} を掛けると u = x^4 が見えてくる。","du = 4x^3dx。1/(u(u+1)) = 1/u − 1/(u+1) に部分分数"],[5,"1/(x*(x^2-1))","ln(abs(x^2-1))/2-ln(abs(x))",6,"分子分母に {x^1} を掛けると u = x^2 が見えてくる。","du = 2x^1dx。1/(u(u−1)) = 1/(u−1) − 1/u に部分分数"],[5,"1/(x*(x^3-1))","ln(abs(x^3-1))/3-ln(abs(x))",6,"分子分母に {x^2} を掛けると u = x^3 が見えてくる。","du = 3x^2dx。1/(u(u−1)) = 1/(u−1) − 1/u に部分分数"],[5,"1/(x*(x^4-1))","ln(abs(x^4-1))/4-ln(abs(x))",6,"分子分母に {x^3} を掛けると u = x^4 が見えてくる。","du = 4x^3dx。1/(u(u−1)) = 1/(u−1) − 1/u に部分分数"],[5,"x/(x^4-1)","ln(abs((x^2-1)/(x^2+1)))/4",6,"u = x² とおくと x dx = du/2。","1/(u²−1) を部分分数に分ける"],[5,"x^3/(x^8-1)","ln(abs((x^4-1)/(x^4+1)))/8",6,"u = x⁴ とおくと x³dx = du/4。","1/(u²−1) を部分分数に分ける"],[5,"x^5/(x^3+1)^2","(ln(abs(x^3+1))+1/(x^3+1))/3",6,"u = x³ とおくと x²dx = du/3、x³ = u。","u/(u+1)² = 1/(u+1) − 1/(u+1)²"],[5,"1/(e^x-1)","ln(abs(1-e^(-x)))",7,"分子分母に e^(−x) を掛ける。","{e^(-x)/(1-e^(-x))} は f′/f の形"],[5,"1/(e^(2*x)-1)","ln(abs(1-e^(-2*x)))/2",7,"分子分母に e^(−2x) を掛ける。","{e^(-2*x)/(1-e^(-2*x))} は f′/f の形（÷2 を忘れずに）"],[5,"1/(1+e^(-x))","ln(1+e^x)",7,"分子分母に eˣ を掛ける。","{e^x/(e^x+1)} は f′/f の形"],[5,"1/(e^(2*x)+e^x)","-e^(-x)-x+ln(1+e^x)",7,"分母を {e^x*(e^x+1)} と因数分解。u = eˣ とすると 1/(u(u+1))。","1/(u(u+1)) = 1/u − 1/(u+1)。つまり {e^(-x)-1/(e^x+1)}"],[5,"e^(3*x)/(e^x+1)","e^(2*x)/2-e^x+ln(1+e^x)",6,"u = eˣ とおくと u²/(u+1)。","u² を (u+1) で割ると u − 1 + 1/(u+1)"],[5,"1/(1+e^(2*x))","x-ln(1+e^(2*x))/2",7,"分子を (1+e^(2x)) − e^(2x) と書き換える。","{1-e^(2*x)/(1+e^(2*x))} の第2項は f′/f の形"],[5,"1/(sqrt(x+1)+sqrt(x-1))","((x+1)^(3/2)-(x-1)^(3/2))/3",7,"分母を有理化：(√(x+1)−√(x−1)) を掛ける。","分母が (x+1)−(x−1) = 2 になる"],[5,"sqrt(x)/(1+sqrt(x))","x-2*sqrt(x)+2*ln(1+sqrt(x))",7,"分子を (1+√x) − 1 と書き換える。","{1-1/(1+sqrt(x))}。1/(1+√x) は u = √x で"],[5,"x/(1+sqrt(x))","2*x^(3/2)/3-x+2*sqrt(x)-2*ln(1+sqrt(x))",6,"u = √x とおくと x = u²、dx = 2u du。","2u³/(1+u) を割り算：2u² − 2u + 2 − 2/(1+u)"],[5,"ln(abs(x^2-1))","(x-1)*ln(abs(x-1))+(x+1)*ln(abs(x+1))-2*x",7,"ln|x²−1| = ln|x−1| + ln|x+1| と分ける。","∫ln|x+c| dx = (x+c)ln|x+c| − x"],[5,"sin(ln(x))","x*(sin(ln(x))-cos(ln(x)))/2",6,"t = ln x とおくと x = eᵗ、dx = eᵗ dt。","∫eᵗ sin t dt を部分積分2回で I について解く"],[5,"cos(ln(x))","x*(sin(ln(x))+cos(ln(x)))/2",6,"t = ln x とおくと x = eᵗ、dx = eᵗ dt。","∫eᵗ cos t dt を部分積分2回で I について解く"],[5,"abs(x)*x","x^2*abs(x)/3",7,"x|x| は x>0 で x²、x<0 で −x²。","{x^2*abs(x)} を微分してみよう"],[5,"sqrt(x^2)","x*abs(x)/2",7,"√(x²) = |x|。ルートを外すと絶対値が付く！","{abs(x)} の積分は {x*abs(x)/2}"],[5,"sqrt(x^2-4*x+4)","(x-2)*abs(x-2)/2",7,"中身は (x−2)²。ルートを外すと絶対値が付く。","|x−2| の積分は (x−2)|x−2|/2"],[5,"abs(x)^3","x^3*abs(x)/4",7,"|x|³ = |x|·x²。{x^3*abs(x)} を微分してみよう。","(x³|x|)′ = 4x²|x| になる"],[3,"x^2*sqrt(x^3+1)","2*(x^3+1)^(3/2)/9",2,"u = x³+1、du = 3x² dx。","{x^(1/2)} の積分は 2/3·{x^(3/2)}、さらに ÷3"],[3,"cos(x)*sin(x)^4","sin(x)^5/5",2,"u = sin x、du = cos x dx。","∫u⁴ du = u⁵/5"],[3,"e^x*sin(e^x)","-cos(e^x)",2,"u = eˣ、du = eˣ dx。","∫sin u du = −cos u"],[3,"1/(sqrt(x)*(1+sqrt(x))^2)","-2/(1+sqrt(x))",2,"u = 1+√x、du = dx/(2√x)。","∫2u^(−2) du = −2/u"],[3,"ln(x)^3/x","ln(x)^4/4",2,"u = ln x、du = dx/x。","∫u³ du = u⁴/4"],[3,"cos(x)/sin(x)^2","-1/sin(x)",2,"u = sin x、du = cos x dx。","∫u^(−2) du = −1/u"],[3,"sin(sqrt(x))/sqrt(x)","-2*cos(sqrt(x))",2,"u = √x とおくと du = dx/(2√x)。","∫2 sin u du = −2 cos u"],[3,"x^3*e^(x^4)","e^(x^4)/4",2,"u = x⁴、du = 4x³ dx。","eᵘ の積分に ÷4"],[3,"x/sqrt(1+x^2)","sqrt(1+x^2)",2,"u = 1+x²、du = 2x dx。","{x^(-1/2)} の積分は {2*sqrt(x)}、÷2 で √u"]];
+const pool=L=>[...P.concat(G.map(g=>g())).map(p=>p[0]==5?[4].concat(p.slice(1)):p),...Q5,...NP].filter(p=>!L||p[0]==L);
+function pick(L){const a=pool(L);let sn=[];try{sn=JSON.parse(localStorage.getItem('sks')||'[]')}catch(e){}
+ let b=a.filter(p=>!hist.includes(p[1])&&!sn.includes(p[1]));if(!b.length)b=a.filter(p=>!hist.includes(p[1]));if(!b.length)b=a;
+ const p=b[Math.floor(Math.random()*b.length)];hist.push(p[1]);if(hist.length>14)hist.shift();sn.push(p[1]);if(sn.length>90)sn.shift();try{localStorage.setItem('sks',JSON.stringify(sn))}catch(e){}return p}
+const XS=[.35,.8,1.15,1.6,2.1,2.7,-.45,-.85,-1.4,-2.2];
+const CH=[1,1,2,2,3,3,4,4,5,5];
+let mode,lv,n,score,combo,hist=[],cur,used,done,rev,pts=[];
+const hud=()=>$('hud').innerHTML=`スコア <b>${score}</b>　コンボ <b>${combo}</b>`;
+function hs(){const f0=h=>h.replace(/\{(.+?)\}/g,(_,e)=>{try{return`<span class=m>${R(parse(e))}</span>`}catch(_){return e}});const f=h=>f0(h).replace(/ln/g,'log');
+ $('ht').innerHTML=cur.h.map((h,i)=>used[i]?`<div><b>ヒント${i+1}</b> ${f(h)}</div>`:'').join('')+(rev?`<div><b>答え</b> <span class=m>${R(parse(cur.a))} ＋ <i>C</i></span></div>`:'')||'<span style="color:var(--mu)">ヒントは1つにつき −30点 ／ 答えは「＋C」まで書いてね</span>'}
+function dots(){$('dots').innerHTML=mode=='chal'?curSeq().map((_,i)=>`<i class="${i<pts.length?(pts[i]?'c':'d'):''}"></i>`).join(''):(mode=='mp'&&MP?mpSb():'')}
+function next(p0){fixUI();
+ if(mode=='chal'&&n>=10)return result();
+ const p=p0||pick(mode=='chal'?curSeq()[n]:lv);n++;if(n==1)tStart=Date.now();
+ cur={dsp:p[6]&&DSP[p[6]]?p[6]:'',s:p[0],k:p[3],a:p[2],h:[H1[p[3]],p[4],p[5]],ast:parse(p[1])};used=[0,0,0];done=0;rev=0;A.rs();S.rs();foc=A;
+ $('ttl').textContent=mode=='mp'?('マルチ・'+(MP.mode=='coop'?'協力':'対戦')+(MP.mode=='battle'?(MP.dif?'・'+DIFFS[MP.dif].n:'')+' 第'+Math.min(10,(MP.sc.me||0)+1)+'/10問':MP.dif?'・'+DIFFS[MP.dif].n+' 第'+n+'/10問':' 第'+n+'問')):mode=='chal'?`${DIFFS[dif].n}　第${n}/10問`:`フリー練習（${lv?'★'+lv:'ミックス'}） 第${n}問`;
+ $('stars').innerHTML='★'.repeat(cur.s)+'☆'.repeat(5-cur.s)+`<small>難易度 ${cur.s}</small>`;
+ const t=cur.ast.k=='add'||cur.ast.k=='sub';
+ $('pm').innerHTML=`<span class=is>∫</span>${cur.dsp?DSP[cur.dsp]:(t?'(':'')+R(cur.ast)+(t?')':'')}<i>dx</i>`;
+ $('go').textContent='判定';hs();hud();dots();draw();$('sp').innerHTML=$('pm').innerHTML;mpTabs();const pb=$('prob');pb.classList.remove('in');void pb.offsetWidth;pb.classList.add('in')}
+let mt;function msg(t,ok){const m=$('msg');m.textContent=t;m.className='show '+(ok?'ok':'ng');clearTimeout(mt);mt=setTimeout(()=>m.className='',1500)}
+function boom(){for(let i=0;i<30;i++){const s=document.createElement('span');s.className='cf';s.textContent=['✨','⭐','🎉','💫'][i%4];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2400)}}
+function fin(ok){done=1;if(mode=='chal')pts.push(ok);if(n>=10)tEnd=Date.now();dots();$('go').textContent=(mode=='chal'||(mode=='mp'&&MP&&MP.dif&&MP.mode!='battle'))&&n>=10?'結果を見る ▶':'次の問題 ▶'}
+function judge(){
+ if(mode=='mp'&&MP&&MP.winner)return;
+ if(done){if(mode=='mp'){if(MP.mode=='battle')mpBNext();else isHost()?mpNext():msg('ホストが次へ進めるよ',0)}else next();return}
+ if(mode=='mp'&&MP.lock>Date.now()){msg('あと'+Math.ceil((MP.lock-Date.now())/1000)+'秒 回答できません',0);return}
+ const s=ts(A.L[0]).replace(/\s/g,'');if(!s){msg('答えを入力してね',0);return}
+ const m=s.match(/^(.+)\+[cC]$/);if(!m){msg('最後に ＋C を付けてね',0);return}
+ let F;try{F=parse(m[1])}catch(e){msg('式が読み取れません',0);return}
+ let ok=0,bad=0;
+ for(const x of XS){const f=ev(cur.ast,x);if(!isFinite(f))continue;const h=1e-4,d=(ev(F,x+h)-ev(F,x-h))/(2*h);if(!isFinite(d))continue;if(Math.abs(d-f)>1e-4*(1+Math.abs(f)))bad++;else ok++}
+ if(ok>=3&&!bad){const p=Math.max(20,cur.s*100-30*used.reduce((a,b)=>a+b))+combo*10;combo++;score+=p;const rw=reward();burst(p,rw);fin(1);hud();if(mode=='mp')mpSolved()}
+ else{combo=0;msg('おしい！もう一度',0);if(mode=='mp'&&MP.mode=='battle')lockout();$('ab').classList.add('sk');setTimeout(()=>$('ab').classList.remove('sk'),400);hud()}}
+$('go').onclick=judge;
+$('gu').onclick=()=>{if(done)return;if(mode=='mp'&&MP&&MP.mode=='battle'){if(MP.winner)return;MP.gave=1}rev=1;combo=0;fin(0);hs();hud()};
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{used[+b.dataset.h]=1;hs()});
+/* ---------- 10問チャレンジ：難易度・記録・エフェクト ---------- */
+const DIFFS={
+ easy:{n:'Easy',sub:'★1だけの10問',seq:[1,1,1,1,1,1,1,1,1,1],c:'#2fb36d',ic:'🍃'},
+ basic:{n:'Basic',sub:'★1 → ★2',seq:[1,1,1,1,1,2,2,2,2,2],c:'#1c7ed6',ic:'💧'},
+ standard:{n:'Standard',sub:'★1 → ★3',seq:[1,1,1,2,2,2,2,3,3,3],c:'#f08c00',ic:'⭐'},
+ hard:{n:'Hard',sub:'★2 → ★4',seq:[2,2,2,3,3,3,3,4,4,4],c:'#e8590c',ic:'🔥'},
+ extreme:{n:'Extreme',sub:'★3 → ★5',seq:[3,3,3,4,4,4,5,5,5,5],c:'#d6204a',ic:'⚡'},
+ chaos:{n:'Chaos',sub:'★5だけの10問',seq:[5,5,5,5,5,5,5,5,5,5],c:'#9b00e0',ic:'💀'}};
+const DKEYS=Object.keys(DIFFS),CLEAR_N=6;
+let dif='standard',tStart=0,tEnd=0;
+let REC={};try{REC=JSON.parse(localStorage.getItem('skr')||'{}')||{}}catch(e){}
+const svR=()=>{try{localStorage.setItem('skr',JSON.stringify(REC))}catch(e){}};
+const chaosOK=()=>!!(REC.extreme&&REC.extreme.cl);
+const curSeq=()=>DIFFS[(mode=='mp'&&MP&&MP.dif)||dif].seq;
+const fmtT=ms=>{if(!ms)return'--:--.-';const t=Math.round(ms/100)/10,m=Math.floor(t/60),s=(t-m*60).toFixed(1);return m+':'+(+s<10?'0':'')+s};
+function difList(){$('difl').innerHTML=DKEYS.map(k=>{const d=DIFFS[k],r=REC[k]||{},lock=k=='chaos'&&!chaosOK();
+ return`<button class="dc${lock?' lock':''}${k=='chaos'?' chs':''}" data-d="${k}" style="--c:${d.c}"><span class=di>${lock?'🔒':d.ic}</span><span class=dn><b>${d.n}</b><small>${lock?'Extremeをクリアで解放':d.sub}</small></span><span class=dr>${lock?'':(r.cl?'✅ ':'')+'⏱ '+fmtT(r.bt)+'<br>スコア '+(r.bs||'-')}</span></button>`}).join('')}
+function openDif(){difList();$('dif').classList.remove('hide')}
+function pickDif(id){if(!DIFFS[id])return;if(id=='chaos'&&!chaosOK()){toast('🔒 Extremeをクリアすると解放されるよ');return}
+ $('dif').classList.add('hide');modeFx(id,()=>{dif=id;start('chal',0)})}
+$('bChal').onclick=openDif;$('difx').onclick=()=>$('dif').classList.add('hide');
+$('difl').onclick=e=>{const b=e.target.closest('.dc');if(b)pickDif(b.dataset.d)};
+const FXD={easy:{t:1500,em:['🍃','🌿','🍀','🌱'],k:'up',n:26},basic:{t:1600,em:['💧','🫧','🌊'],k:'up',n:30,ring:3},
+ standard:{t:1700,em:['⭐','✨','🌟'],k:'burst',n:36},hard:{t:1900,em:['🔥','💥','🔥'],k:'up',n:44},
+ extreme:{t:2200,em:['⚡','💢','⚡'],k:'burst',n:46,fl:1},chaos:{t:3000,em:['💀','👁️','🩸','🕷️','☠️','🔥'],k:'swirl',n:60,fl:1,cr:1}};
+function modeFx(id,cb,sub){const d=DIFFS[id],f=FXD[id],o=$('mfx'),R=Math.random,lim=(a,b)=>a+R()*(b-a);let h='';
+ for(let i=0;i<f.n;i++){const e=f.em[i%f.em.length];let st;
+  if(f.k=='up')st=`--x:${lim(0,100)}%;--y:105%;--dx:${lim(-40,40)}px;--dy:${-lim(90,130)}vh;`;
+  else if(f.k=='burst'){const a=R()*6.283,r=lim(35,75);st=`--x:50%;--y:50%;--dx:${Math.cos(a)*r}vmax;--dy:${Math.sin(a)*r}vmax;`}
+  else st=`--x:50%;--y:50%;--a0:${Math.round(R()*360)}deg;--r0:${lim(30,70)}vmax;--dx:0px;--dy:0px;`;
+  h+=`<span class="mp${f.k=='swirl'?' sw':''}" style="${st}--s:${lim(22,60)}px;--du:${lim(.9,1.6)}s;--dl:${R()*f.t/1000*.4}s;--r:${Math.round(lim(-360,360))}deg">${e}</span>`}
+ if(f.ring)for(let i=0;i<f.ring;i++)h+=`<i class=mrg style="animation-delay:${i*.35}s"></i>`;
+ if(f.fl)h+='<i class=mfl></i>';
+ if(f.cr){let sv='<svg class=mcr viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice">';for(let i=0;i<9;i++){let a=i/9*6.283+R()*.4,x=0,y=0,p='0,0';for(let k=0;k<7;k++){const L=lim(14,30);a+=lim(-.5,.5);x+=Math.cos(a)*L;y+=Math.sin(a)*L;p+=' '+x.toFixed(1)+','+y.toFixed(1)}sv+=`<polyline points="${p}" style="animation-delay:${(i*.05).toFixed(2)}s"/>`}h+=sv+'</svg>'}
+ const t=id=='chaos'?'C H A O S':d.n.toUpperCase();
+ o.className='ov mf-'+id;o.style.setProperty('--mc',d.c);
+ o.innerHTML=`<div class=mfb></div>${h}<div class=mft data-t="${t}">${t}</div><div class=mfs>${sub||d.sub}</div>`;
+ setTimeout(()=>{o.classList.add('hide');o.innerHTML='';if(cb)cb()},f.t)}
+const chaosUnlockFx=()=>modeFx('chaos',null,'☠ UNLOCKED ☠');
+
+/* ---------- 画面・設定 ---------- */
+const show=id=>{$('home').classList.toggle('hide',id!='home');$('game').classList.toggle('hide',id!='game');$('hub').classList.toggle('hide',id!='hub');if(id!='game')document.body.classList.remove('chaos');if(id=='home')home()};
+function clrProb(){['pm','stars','ht','sp','dots','ttl'].forEach(i=>$(i).innerHTML='');$('go').textContent='判定';$('go').disabled=false;hud()}
+function start(m,l){mode=m;lv=l;n=0;score=0;combo=0;hist=[];pts=[];document.body.classList.toggle('chaos',m=='chal'&&dif=='chaos');show('game');A.rs();S.rs();clrProb();draw();intro(next)}
+function home(){pchip();navb();const c=DKEYS.filter(k=>REC[k]&&REC[k].cl).length;$('best').textContent=c?`チャレンジ クリア済み：${c}/${DKEYS.length}モード`:'まだ記録がありません'}
+function result(){const q=curSeq(),mx=q.reduce((a,b)=>a+b,0)*100+450,rt=score/mx,r=rt>=.75?'S':rt>=.55?'A':rt>=.35?'B':'C',ok=pts.filter(x=>x).length,cl=ok>=CLEAR_N,tm=tEnd-tStart;
+ const R0=REC[dif]=REC[dif]||{};let ns=0,nb=0,first=0;if(score>(R0.bs||0)){R0.bs=score;ns=1}if(cl){if(!R0.cl){R0.cl=1;first=1}if(!R0.bt||tm<R0.bt){R0.bt=tm;nb=1}}svR();
+ chalDone(r,q);$('rAgain').textContent='もう一度';
+ $('rk').textContent=r;
+ $('rs').innerHTML=`<div>${DIFFS[dif].n}　${ok}/10問 正解　スコア <b>${score}</b>${ns?'　🏆ベスト更新！':''}</div><div style="margin-top:6px">⏱ ${fmtT(tm)}${cl?(nb?'　🥇ベストタイム更新！':'　（ベスト '+fmtT(R0.bt)+'）'):'　（'+CLEAR_N+'問以上正解でクリア＆タイム記録）'}</div>${first&&dif=='extreme'?'<div style="margin-top:8px;color:#e0103a;font-weight:800">☠ CHAOSモード解放！</div>':first?'<div style="margin-top:8px;color:var(--ok);font-weight:800">✅ '+DIFFS[dif].n+' 初クリア！</div>':''}`;
+ $('res').classList.remove('hide');if(r!='C')boom();if(first&&dif=='extreme')setTimeout(chaosUnlockFx,700)}
+$('chips').innerHTML=[0,1,2,3,4,5].map(l=>`<button class="chip" data-l="${l}">${l?'<i>★</i>'+l:'ミックス'}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(b)start('free',+b.dataset.l)};
+$('bHome').onclick=()=>{mpLeave();show('home')};$('rHome').onclick=()=>{$('res').classList.add('hide');if(mode=='mp')mpLeave();show('home')};
+$('rAgain').onclick=()=>{$('res').classList.add('hide');if(mode=='mp'&&MP){show('home');$('mp').classList.remove('hide');mpRender()}else start('chal',0)};
+const COL=['#1c7ed6','#e8590c','#2b9348','#d6336c','#7048e8','#0c8599'];
+let cfg={ac:COL[0],th:'auto'};try{Object.assign(cfg,JSON.parse(localStorage.getItem('sk2')||'{}'))}catch(e){}
+function ap(){const r=document.documentElement;r.style.setProperty('--ac',cfg.ac);cfg.th=='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',cfg.th);
+ $('sw').innerHTML=COL.map(c=>`<i data-c="${c}" class="${c==cfg.ac?'on':''}" style="background:${c}"></i>`).join('');
+ $('th').innerHTML=[['auto','オート'],['light','ライト'],['dark','ダーク']].map(([v,l])=>`<button class="chip ${v==cfg.th?'on':''}" data-t="${v}">${l}</button>`).join('');
+ try{localStorage.setItem('sk2',JSON.stringify(cfg))}catch(e){}}
+$('sw').onclick=e=>{const i=e.target.closest('i');if(i){cfg.ac=i.dataset.c;ap()}};
+$('th').onclick=e=>{const b=e.target.closest('.chip');if(b){cfg.th=b.dataset.t;ap()}};
+$('bSet').onclick=$('bSet2').onclick=()=>$('set').classList.remove('hide');$('setOk').onclick=()=>$('set').classList.add('hide');
+let ft;
+function burst(p,x){const F=$('fx');F.innerHTML='<div class=ring></div><div class=ok2><b>正解！</b><span>+'+p+'</span>'+(combo>1?'<em>🔥 COMBO ×'+combo+'</em>':'')+(x?'<em style="color:#fff;font-size:18px">'+x+'</em>':'')+'</div>'+Array.from({length:28},(_,i)=>{const a=i/28*6.283+Math.random()*.3,d=150+Math.random()*190;return'<i class=pt style="--dx:'+Math.cos(a)*d+'px;--dy:'+Math.sin(a)*d+'px;--c:'+['#ffd43b','#ff922b','#51cf66','#4dabf7','#f06595'][i%5]+'"></i>'}).join('');okFx(D.eo);F.className='go';clearTimeout(ft);ft=setTimeout(()=>F.className='',1500);boom();$('ab').classList.add('glow');setTimeout(()=>$('ab').classList.remove('glow'),900)}
+function rip(x,y){const r=document.createElement('i');r.className='rp';r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),450)}
+$('kbd').addEventListener('pointerdown',e=>{if(!e.target.closest('.k'))return;rip(e.clientX,e.clientY);keyFx(e.clientX,e.clientY,D.ek);const c=foc.el.querySelector('.cr'),p=c&&c.previousElementSibling;if(p){p.classList.remove('pp2');void p.offsetWidth;p.classList.add('pp2')}});
+let itm=[],itf=null;
+function introEnd(){itm.forEach(clearTimeout);itm=[];$('intro').classList.add('hide');const f=itf;itf=null;if(f)f()}
+function intro(f){const I=$('intro'),T=$('itx');itm.forEach(clearTimeout);itf=f;I.classList.remove('hide');const q=[mode=='chal'?DIFFS[dif].n.toUpperCase():mode=='mp'?(MP&&MP.dif?DIFFS[MP.dif].n.toUpperCase():'MULTI'):'フリー練習','READY','GO!'];q.forEach((t,i)=>itm.push(setTimeout(()=>{T.className='';void T.offsetWidth;T.className='pp';T.dataset.v=D.ei;T.textContent=t},i*650)));itm.push(setTimeout(introEnd,q.length*650))}
+$('fl').innerHTML=['∫','dx','x²','eˣ','π','sin','log','Σ','√','∞','θ','∂','cos','f′'].map(t=>'<span style="left:'+Math.random()*92+'%;top:'+Math.random()*88+'%;font-size:'+(24+Math.random()*44)+'px;animation-duration:'+(6+Math.random()*8)+'s;animation-delay:'+-Math.random()*8+'s">'+t+'</span>').join('');
+/* ===== ガチャ・ショップ・プロフィール・コレクション・レベル・実績 ===== */
+const RN=['N','R','SR','SSR','UR'],RC=['#9aa3b5','#4dabf7','#b266ff','#ffc400','#ff4d8d'];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pat=(c,col,o,sz=44,w=90)=>{const sg=`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${w}'><text x='${w*.18}' y='${w*.72}' font-size='${sz}' font-family='Times New Roman,serif' fill='${col}' fill-opacity='${o}'>${c}</text></svg>`;return`url('data:image/svg+xml,${encodeURIComponent(sg).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29')}')`};
+const CARDS=[
+['ゼロ',1,'0','何もない、けれどすべての始まり。'],['イチ',1,'1','かけても変わらない頼もしい単位元。'],['ニ',1,'2','唯一の偶数の素数。'],['サン',1,'3','三角形は最も安定した形。'],['エックス',1,'x','正体不明の未知数。'],['ワイ',1,'y','xの頼れる相棒。'],['シグマ',1,'Σ','足して足して足しまくる。'],['ディーエックス',1,'dx','微小な幅。積分の末尾に必ずいる。'],['インテグラル',1,'∫','Summa（和）の頭文字を伸ばした記号。'],['イコール',1,'=','両辺は等しい。数学の基本。'],
+['ルート2',2,'√2','1.41421356…。最初に見つかった無理数。'],['円周率',2,'π','3.14159…。終わりのない数。'],['ネイピア数',2,'e','2.71828…。微分しても変わらない奇跡。'],['虚数単位',2,'i','i² = −1。数の世界を広げた。'],['無限大',2,'∞','数ではなく、果てしなさ。'],['素数',2,'p','1と自分でしか割れない孤高の数。'],['三角関数',2,'sin','波の基本。円から生まれた。'],['対数',2,'log','かけ算を足し算に変える魔法。'],['微分',2,'f′','瞬間の変化率。'],['極限',2,'lim','限りなく近づく。'],['階乗',2,'n!','驚くほど速く増える。'],['ベクトル',2,'→','大きさと向きを持つ矢印。'],
+['黄金比',3,'φ','1.618…。美しさの比。'],['フィボナッチ数列',3,'Fₙ','1,1,2,3,5,8…自然界に潜む数列。'],['ピタゴラスの定理',3,'a²+b²=c²','直角三角形の鉄則。'],['解の公式',3,'−b±√D','解けない二次方程式はない。'],['部分積分',3,'∫fg′','積の微分の裏返し。'],['置換積分',3,'du','変数を替えて視界を変える。'],['テイラー展開',3,'Σxⁿ','関数を多項式で近似する。'],['メビウスの輪',3,'∞','表も裏もない一枚の帯。'],['ガウス積分',3,'e^(−x²)','√π が現れる不思議。'],
+['アルキメデス',4,'⊙','円を極限で挟んだ天才。'],['ニュートン',4,'F=ma','微積分の創始者の一人。'],['ライプニッツ',4,'∫dx','∫の記号を生んだ人。'],['ガウス',4,'1+…+100','数学王。1から100の和を一瞬で。'],['オイラー',4,'e^iθ','数学のあらゆる所に名を残す巨人。'],['フェルマーの最終定理',4,'xⁿ+yⁿ=zⁿ','余白が狭くて書けなかった。'],['ゼータ関数',4,'ζ','素数の秘密を握る関数。'],['フーリエ変換',4,'F(ω)','あらゆる波を sin の和に。'],['ラマヌジャン',4,'1729','直感で無限級数を見抜いた天才。'],['コーシー',4,'ε-δ','厳密な極限の礎を築いた。'],['ガロア',4,'G','20歳で散った群論の創始者。'],
+['オイラーの等式',5,'e^iπ+1=0','美しすぎる式。5つの定数が出会う。'],['リーマン予想',5,'ζ(s)=0','数学最大の未解決問題。'],['ABC予想',5,'a+b=c','証明をめぐる議論が続く。'],['ポアンカレ予想',5,'S³','宇宙の形をめぐる問い。'],['ラプラスの悪魔',5,'∂','すべてを知る者に未来は読めるのか。'],['微積分学の基本定理',5,'∫f′=f','微分と積分を結ぶ大定理。'],['不完全性定理',5,'⊬','証明できない真理がある。'],['アレフゼロ',5,'ℵ₀','数えられる無限の大きさ。']];
+const BGS=[
+['しろ',1,'#ffffff'],['うすあお',1,'#dbeafe'],['うすみどり',1,'#dcfce7'],['うすもも',1,'#ffe4ec'],['うすだいだい',1,'#ffedd5'],['ラベンダー',1,'#ede9fe'],['ミルクティー',1,'#f3e5d0'],
+['そらいろ',2,'linear-gradient(135deg,#a1c4fd,#c2e9fb)'],['ゆうやけ',2,'linear-gradient(135deg,#f6d365,#fda085)'],['ミント',2,'linear-gradient(135deg,#84fab0,#8fd3f4)'],['さくら',2,'linear-gradient(135deg,#fbc2eb,#a6c1ee)'],['レモンソーダ',2,'linear-gradient(135deg,#fffde4,#fff59d)'],
+['オーロラ',3,'linear-gradient(135deg,#00c6ff,#7b2ff7,#ff6ec4)'],['しんかい',3,'linear-gradient(135deg,#0f2027,#203a43,#2c5364)'],['ゴールデンアワー',3,'linear-gradient(135deg,#f7971e,#ffd200)'],['ネオンナイト',3,'linear-gradient(135deg,#232526,#414345 40%,#ff00cc)'],['フォレスト',3,'linear-gradient(135deg,#134e5e,#71b280)'],
+['インテグラルの海',4,pat('∫','#fff',.28,56)+',linear-gradient(135deg,#0072ff,#00c6ff)'],['パイ模様',4,pat('π','#fff',.3,50)+',linear-gradient(135deg,#f953c6,#b91d73)'],['シグマ畑',4,pat('Σ','#fff',.25,52)+',linear-gradient(135deg,#11998e,#38ef7d)'],['黒板',4,pat('x²','#fff',.22,36)+',#22392c'],['金のディーエックス',4,pat('dx','#fff3b0',.3,36)+',linear-gradient(135deg,#b8860b,#ffd700)'],
+['ギャラクシー',5,pat('✦','#fff',.5,26,60)+',linear-gradient(135deg,#0f0c29,#302b63,#24243e,#6a1b9a)','background-size:60px 60px,300% 300%;animation:bga 12s ease-in-out infinite alternate'],
+['レインボー積分',5,pat('∫','#fff',.35,56)+',linear-gradient(135deg,#ff6b6b,#ffd43b,#51cf66,#4dabf7,#cc5de8,#ff6b6b)','background-size:90px 90px,400% 400%;animation:bga 10s ease-in-out infinite alternate'],
+['オイラーの宇宙',5,pat('e^iπ+1=0','#fff',.22,15,110)+',linear-gradient(135deg,#000428,#004e92)','background-size:110px 110px,300% 300%;animation:bga 14s ease-in-out infinite alternate'],
+['数式カーニバル',5,pat('∑∫∂','#fff',.3,30,100)+',linear-gradient(135deg,#ff0844,#ffb199,#4facfe,#ff0844)','background-size:100px 100px,400% 400%;animation:bga 9s ease-in-out infinite alternate']];
+const GT=(a,an)=>`background:linear-gradient(90deg,${a});-webkit-background-clip:text;background-clip:text;color:transparent;`+(an||'');
+const AN=t=>`background-size:200% 100%;animation:nfa ${t}s linear infinite;`;
+const RBW=['#ff3b3b','#ffd43b','#51cf66','#4dabf7','#cc5de8'],dbl=a=>[...a,...a,a[0]].join(',');
+const FXS=[
+['ふつう',1,'color:var(--fg)'],['あか',1,'color:#e03131'],['あお',1,'color:#1c7ed6'],['みどり',1,'color:#2b9348'],['オレンジ',1,'color:#f76707'],['むらさき',1,'color:#7048e8'],['ピンク',1,'color:#d6336c'],
+['サンセット',2,GT('#f76707,#e64980')],['ブルーラグーン',2,GT('#1c7ed6,#15aabf')],['グリーンティー',2,GT('#2b9348,#94d82d')],['ベリー',2,GT('#7048e8,#e64980')],
+['オーロラ',3,GT('#15aabf,#7048e8,#e64980')],['ファイヤー',3,GT('#f03e3e,#f76707,#fcc419')],['ディープシー',3,GT('#0b7285,#1c7ed6,#7048e8')],['フォレスト',3,GT('#2b8a3e,#66a80f,#fab005')],
+['ゴールドシマー',4,GT(dbl(['#b8860b','#ffd700','#fff3b0','#ffd700']),AN(3))+'filter:drop-shadow(0 0 4px #ffd70099);'],
+['ゆったりパステル',4,GT(dbl(['#ffb3c1','#ffd6a5','#fdffb6','#caffbf','#9bf6ff','#bdb2ff']),AN(14))+'filter:drop-shadow(0 0 1.5px #0009);'],
+['ネオンサイン',4,'color:#ff4dd2;text-shadow:0 0 6px #ff4dd2aa,0 0 14px #b300ff88;animation:nfn 2.4s ease-in-out infinite alternate;'],
+['レインボー',5,GT(dbl(RBW),AN(2.5))],
+['ギャラクシー',5,GT(dbl(['#7048e8','#e64980','#15aabf','#fcc419']),AN(5))+'filter:drop-shadow(0 0 5px #b266ff);'],
+['ホログラム',5,GT(dbl(['#a8edea','#fed6e3','#cdb4ff','#a0e7ff']),AN(4))+'filter:drop-shadow(0 0 1.5px #0009) drop-shadow(0 0 6px #7fe7ff);']];
+const TIS=[
+['なし',1,'d'],
+['数学ビギナー',1,'g'],['計算ドリル戦士',1,'g'],['式変形の民',1,'g'],['定数Cの友',1,'g'],['xを探す者',1,'g'],['ノート常連',1,'g'],
+['見習い積分士',2,'g'],['微分の申し子',2,'g'],['置換の魔術師',2,'g'],['部分積分マスター',2,'g'],['三角関数使い',2,'g'],['対数の探究者',2,'g'],['部分分数ハンター',2,'g'],
+['極限の旅人',3,'g'],['ε-δの戦士',3,'g'],['級数ハンター',3,'g'],['定積分の探検家',3,'g'],['不定積分の求道者',3,'g'],['オイラーの友',3,'g'],
+['リーマン和の覇者',4,'g'],['テイラーの弟子',4,'g'],['ラプラスの使い',4,'g'],['ガウスの後継者',4,'g'],['無限の彼方へ',4,'g'],
+['数学の神',5,'g'],['∫を極めし者',5,'g'],['特異点',5,'g'],['美しき等式',5,'g'],
+['三日坊主卒業',2,'l3'],['一週間の求道者',2,'l7'],['二週間の探究者',3,'l14'],['皆勤の積分士',4,'l30'],['百日の修行',5,'l100'],
+['実績ハンター',2,'a5'],['実績コレクター',3,'a15'],['実績マスター',4,'a30'],['全実績の覇者',5,'a50'],
+['レベル5の壁',1,'v5'],['一人前の積分士',2,'v10'],['熟練の積分士',3,'v25'],['積分の達人',4,'v50'],['限界突破',5,'v90'],
+['図鑑の探検家',2,'c15'],['図鑑の守護者',3,'c30'],['数学博物館',5,'c50']];
+const ITEMS=[],IM={};
+const add=(t,id,n,r,o)=>{const it=Object.assign({t,id,n,r},o);ITEMS.push(it);IM[id]=it};
+CARDS.forEach((c,i)=>add('cd','c'+i,c[0],c[1],{s:c[2],f:c[3]}));
+BGS.forEach((b,i)=>add('bg','b'+i,b[0],b[1],{css:b[2],ex:b[3]||'',d:i==0}));
+FXS.forEach((f,i)=>add('fx','f'+i,f[0],f[1],{st:f[2],d:i==0}));
+TIS.forEach((t,i)=>add('ti','t'+i,t[0],t[1],{src:t[2]}));
+const EFD=[['k','ノーマル',1,'💧',1],['k','ちいさなスパーク',1,'✨',0],['k','きらきら',2,'⭐',0],['k','ハートシャワー',3,'💗',0],['k','花火',4,'🎆',0],['k','雷神',5,'⚡',0],
+['o','ノーマル',1,'🎉',1],['o','ぱちぱち',1,'👏',0],['o','星の雨',2,'⭐',0],['o','ハートの嵐',3,'💖',0],['o','ゴールドラッシュ',4,'🪙',0],['o','ビッグバン',5,'💥',0],
+['i','ノーマル',1,'▶',1],['i','スライド',1,'➡️',0],['i','ネオンサイン',2,'💡',0],['i','ズームドーン',3,'🔍',0],['i','ゴールドフラッシュ',4,'🌟',0],['i','レインボーシェイク',5,'🌈',0]];
+EFD.forEach((e,i)=>add('ef','e'+i,{k:'打鍵',o:'正解',i:'出題'}[e[0]]+'・'+e[1],e[2],{ic:e[3],cat:e[0],d:!!e[4]}));
+const AG=[['solved','#問クリア',[1,10,30,100,300,1000],[30,60,150,400,1000,3000],'問題を正解した数'],['combo','#連続正解',[3,5,10,20,30],[30,80,200,500,1000],'最大コンボ'],['s5','★5を#問',[1,10,30,100],[100,300,800,2000],'難易度★5を正解'],['nohint','ノーヒントで#問',[10,50,200],[100,400,1500],'ヒントなしで正解'],['chal','チャレンジを#回完走',[1,5,20],[100,400,1500],'10問チャレンジを最後まで'],['rankS','ランクSを#回',[1,5,15],[300,800,2000],'チャレンジでランクS'],['pulls','ガチャを#回',[1,10,50,100,300],[50,150,400,800,2000],'ガチャを引いた回数'],['hi','SSR以上を#個',[1,5,20],[200,600,2000],'SSR以上の排出数'],['ur','URを#個',[1,3],[800,2500],'URの排出数'],['cards','カードを#種類',[5,15,30,50],[100,300,800,2000],'集めたカードの種類'],['lvl','レベル#到達',[5,10,20,40,60],[100,300,800,2000,5000],'プレイヤーレベル'],['streak','#日連続ログイン',[3,7,14,30],[100,250,600,1500],'連続ログイン日数'],['buys','ショップで#回購入',[1,5,20],[50,200,600],'ショップでの購入回数'],['k2','置換積分を#問',[10,50],[200,800],'置換積分の問題を正解'],['k3','部分積分を#問',[10,50],[200,800],'部分積分の問題を正解'],['k4','分数式を#問',[10,50],[200,800],'部分分数・割り算の問題を正解'],['k1','三角関数を#問',[10,50],[200,800],'三角関数の問題を正解'],['k0','基本公式を#問',[10,50],[200,800],'基本公式の問題を正解']];
+const ACH=[];AG.forEach(([k,l,ns,rw,d])=>ns.forEach((n,i)=>ACH.push({id:k+n,k,n,rw:rw[i],name:l.replace('#',n),d})));
+const all4=['cd','bg','fx','ti','ef'];
+const GM=[
+{id:'g1',n:'スタンダード',c:100,ty:all4,w:[60,30,8,1.8,.2],gu:2,p:90,d:'まずはここから。何でも出る入門ガチャ',col:'#4dabf7'},
+{id:'g2',n:'レア',c:500,ty:all4,w:[15,45,28,10,2],gu:3,p:50,d:'R以上が出やすい。10連はSR以上が1つ確定',col:'#b266ff'},
+{id:'g3',n:'プレミアム',c:2000,ty:all4,w:[0,30,45,20,5],gu:4,p:30,d:'高額・高排出。10連はSSR以上が1つ確定',col:'#ffc400'},
+{id:'g4',n:'カードコレクター',c:300,ty:['cd'],w:[40,35,18,6,1],gu:2,p:60,d:'数学カードだけが出る専用ガチャ',col:'#51cf66'},
+{id:'g5',n:'おしゃれ',c:300,ty:['bg','fx','ti'],w:[40,35,18,6,1],gu:2,p:60,d:'背景・名前の色・称号が出る着せ替えガチャ',col:'#f06595'},{id:'g6',n:'エフェクト',c:300,ty:['ef'],w:[40,35,18,6,1],gu:2,p:60,d:'打鍵・正解・出題の演出だけが出る専用ガチャ',col:'#12b886'}];
+const PR=[150,500,1500,5000,15000],VP=[20,60,200,700,2500],VE=[10,30,100,350,1200];
+const TABS=[['gacha','🎰','ガチャ'],['shop','🛒','ショップ'],['prof','👤','プロフィール'],['col','🃏','コレクション'],['wh','📦','倉庫'],['ach','🏆','実績'],['ef','✨','演出']];
+const CATS=[['cd','カード'],['bg','背景'],['fx','名前の色'],['ti','称号'],['ef','演出']];
+/* ---- セーブデータ ---- */
+const gp=x=>Math.max(1,Math.round(x*2/3));
+const DF=()=>({pt:150,exp:0,lv:1,name:'ゲスト',bg:'b0',fx:'f0',ti:'t0',cards:[null,null,null],inv:{b0:1,f0:1,t0:1,e0:1,e6:1,e12:1},ek:'e0',eo:'e6',ei:'e12',fr:[],st:{},lg:{d:'',s:0,bs:0,t:0},ach:{},pity:{}});
+let D=DF();try{const x=JSON.parse(localStorage.getItem('skd')||'null');if(x)D=Object.assign(DF(),x)}catch(e){}
+['e0','e6','e12'].forEach(k=>D.inv[k]=D.inv[k]||1);D.ek=D.ek||'e0';D.eo=D.eo||'e6';D.ei=D.ei||'e12';D.fr=D.fr||[];
+const sv=()=>{try{localStorage.setItem('skd',JSON.stringify(D))}catch(e){}};
+const own=id=>(D.inv[id]||0)>0,need=l=>50+20*l;
+const bgs=it=>'background:'+it.css+';'+(it.ex||'');
+const nameHTML=(nm,fx)=>`<span style="${(IM[fx]||IM.f0).st}">${esc(nm)}</span>`;
+function toast(h){const e=document.createElement('div');e.className='tt';e.innerHTML=h;$('tq').appendChild(e);setTimeout(()=>e.remove(),3600)}
+function addExp(x){D.exp+=x;while(D.lv<99&&D.exp>=need(D.lv)){D.exp-=need(D.lv);D.lv++;const g=gp(20*D.lv);D.pt+=g;toast('⬆️ レベルアップ！ Lv'+D.lv+'　+'+g+'pt')}}
+const stat=k=>k=='cards'?ITEMS.filter(i=>i.t=='cd'&&own(i.id)).length:k=='lvl'?D.lv:k=='streak'?D.lg.bs:(D.st[k]||0);
+function chk(){let ch=1,g=0;while(ch&&g++<20){ch=0;
+ ACH.forEach(a=>{if(!D.ach[a.id]&&stat(a.k)>=a.n){D.ach[a.id]=1;const g=gp(a.rw);D.pt+=g;ch=1;toast('🏆 実績解除！ '+a.name+'　+'+g+'pt')}});
+ const ac=Object.keys(D.ach).length;
+ ITEMS.forEach(i=>{if(i.t!='ti'||i.src=='g'||i.src=='d'||own(i.id))return;const c=i.src[0],n=+i.src.slice(1);const ok=c=='l'?D.lg.bs>=n:c=='a'?ac>=n:c=='v'?D.lv>=n:c=='c'?stat('cards')>=n:0;if(ok){D.inv[i.id]=1;ch=1;toast('🎖️ 称号を獲得！ '+esc(i.n))}})}
+ sv();hdr()}
+const fd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function login(){const d=new Date(),ds=fd(d),ys=fd(new Date(d-864e5));if(D.lg.d==ds)return;D.lg.s=D.lg.d==ys?D.lg.s+1:1;D.lg.d=ds;D.lg.t++;D.lg.bs=Math.max(D.lg.bs,D.lg.s);const b=gp(50+10*Math.min(D.lg.s,10));D.pt+=b;toast('📅 ログインボーナス！ '+D.lg.s+'日連続　+'+b+'pt')}
+function reward(){const s=cur.s,h=used.reduce((a,b)=>a+b,0),pt=Math.max(2,gp(6+6*s+Math.min(combo,10)*2-h*4)),ex=Math.max(2,8+6*s-h*2),st=D.st;
+ st.solved=(st.solved||0)+1;st.combo=Math.max(st.combo||0,combo);if(s==5)st.s5=(st.s5||0)+1;if(!h)st.nohint=(st.nohint||0)+1;st['k'+cur.k]=(st['k'+cur.k]||0)+1;
+ D.pt+=pt;addExp(ex);chk();return'+'+pt+'pt　+'+ex+'EXP'}
+function chalDone(r,q){const av=q.reduce((a,b)=>a+b,0)/q.length,b=Math.max(1,gp(Math.round({S:200,A:120,B:60,C:30}[r]*av/3)));D.st.chal=(D.st.chal||0)+1;if(r=='S')D.st.rankS=(D.st.rankS||0)+1;D.pt+=b;addExp(40);toast('🏁 チャレンジ完走ボーナス +'+b+'pt +40EXP');chk()}
+/* ---- 表示部品 ---- */
+function tile(it,o={}){const un=o.un;let b;
+ if(it.t=='cd')b=`<div class=cv style="font-size:${it.s.length>6?12:it.s.length>3?18:it.s.length>2?26:40}px">${un?'？':esc(it.s)}</div>`;
+ else if(it.t=='bg')b=`<div class=bgp style="${un?'background:#666':bgs(it)}"></div>`;
+ else if(it.t=='fx')b=`<div class=fxp>${un?'？':nameHTML('積分',it.id)}</div>`;
+ else if(it.t=='ef')b=`<div class=tib>${un?'❔':it.ic}</div>`;else b=`<div class=tib>${un?'❔':'🎖️'}</div>`;
+ return`<div class="it r${it.r}${o.sel?' sel':''}${un?' un':''}" data-id="${it.id}">${b}<div class=nm>${un?'？？？':esc(it.n)}</div><div class=rs style="color:${RC[it.r-1]}">${RN[it.r-1]}</div>${o.badge?`<div class=bd>${o.badge}</div>`:''}</div>`}
+const dupN=()=>ITEMS.reduce((a,i)=>a+Math.max(0,(D.inv[i.id]||0)-1),0);
+function how(it){if(it.d||it.src=='d')return'最初から持っている';if(it.t=='cd')return'ガチャ';if(it.t=='ef')return'ガチャ';if(it.t!='ti')return'ガチャ・ショップ';const s=it.src,n=s.slice(1);return s=='g'?'ガチャ・ショップ':s[0]=='l'?n+'日連続ログイン':s[0]=='a'?'実績を'+n+'個達成':s[0]=='v'?'レベル'+n+'に到達':'カードを'+n+'種類集める'}
+function hdr(){if($('hpt')){$('hpt').textContent='💎 '+D.pt.toLocaleString()+' pt';const n=need(D.lv);$('hlv').innerHTML=`Lv <b>${D.lv}</b> <span class=bar><i style="width:${D.exp/n*100}%"></i></span> <small>${D.exp}/${n} EXP</small>`}pchip();navb()}
+function pchip(){const c=$('pchip');if(!c)return;c.innerHTML=`<div class=pcd style="${bgs(IM[D.bg])}"><div class=pin>${D.ti!='t0'?`<div class=t1>『${esc(IM[D.ti].n)}』</div>`:''}<div class=n1>${nameHTML(D.name,D.fx)}</div><div class=t1>Lv ${D.lv}　💎 ${D.pt}</div></div></div>`}
+function navb(){const n=$('nav');if(!n)return;const d=dupN();n.innerHTML=TABS.map(([k,e,l])=>`<button class=nb data-t="${k}"><i>${e}</i>${l}${k=='wh'&&d?`<b class=dot>${d}</b>`:''}</button>`).join('')}
+/* ---- ハブ ---- */
+let tab='gacha',slot=0;const sub={shop:'bg',col:'cd',prof:'bg'};
+function openHub(t){tab=t||tab;show('hub');sp()}
+function sp(){hdr();const d=dupN();$('htabs').innerHTML=TABS.map(([k,e,l])=>`<button class="tab${k==tab?' on':''}" data-t="${k}">${e} ${l}${k=='wh'&&d?`<b class=dot>${d}</b>`:''}</button>`).join('');({gacha:pgG,shop:pgS,prof:pgP,col:pgC,wh:pgW,ach:pgA,ef:pgE})[tab]()}
+const subs=(list,cur2)=>`<div class=sub>${list.map(([k,l])=>`<button class="chip${k==cur2?' on':''}" data-a=sub data-v=${k}>${l}</button>`).join('')}</div>`;
+/* ガチャ */
+const gpool=(ty,r)=>ITEMS.filter(i=>ty.includes(i.t)&&i.r==r&&!i.d&&i.src!='d'&&(i.t!='ti'||i.src=='g'));
+function wp(w){let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){if((x-=w[i])<0)return i+1}return w.length}
+function roll(m,min){let r=wp(m.w);if(min&&r<min)r=min;if((D.pity[m.id]||0)>=m.p-1)r=Math.max(r,4);let p;while(!(p=gpool(m.ty,r)).length&&r>1)r--;D.pity[m.id]=r>=4?0:(D.pity[m.id]||0)+1;return p[Math.floor(Math.random()*p.length)]}
+function pull(mi,n){const m=GM[mi],cost=m.c*n;if(D.pt<cost){toast('ポイントが足りません');return}D.pt-=cost;const res=[];
+ for(let i=0;i<n;i++){const min=n==10&&i==9&&!res.some(x=>x.it.r>=m.gu)?m.gu:0,it=roll(m,min),nw=!own(it.id);D.inv[it.id]=(D.inv[it.id]||0)+1;res.push({it,nw})}
+ D.st.pulls=(D.st.pulls||0)+n;res.forEach(x=>{if(x.it.r>=4)D.st.hi=(D.st.hi||0)+1;if(x.it.r==5)D.st.ur=(D.st.ur||0)+1});chk();grShow(res,m)}
+function grShow(res,m){const best=Math.max(...res.map(x=>x.it.r)),g=$('gr');g.className='ov';
+ g.innerHTML=`<div class=orb style="--c:${RC[best-1]}"></div><div id=gb><div class=gt>${m.n}ガチャ　結果</div><div class=gg>${res.map((x,i)=>`<div class=gi style="--i:${i}">${tile(x.it,{badge:x.nw?'NEW!':'ダブり'})}</div>`).join('')}</div><button class="btn pri" id=gok>OK</button></div>`;
+ $('gok').onclick=()=>{g.className='ov hide';sp()};if(best>=4)setTimeout(boom,1300)}
+function pgG(){$('pg').innerHTML=`<div class=gml>${GM.map((m,i)=>{const t=m.w.reduce((a,b)=>a+b,0);return`<div class=card style="border-top:6px solid ${m.col}"><h3>${m.n}</h3><div class=lb>${m.d}</div><div class=rts>${m.w.map((x,j)=>x?`<span style="color:${RC[j]}">${RN[j]} ${(x/t*100).toFixed(1)}%</span>`:'').join('')}</div><div class=lb>天井：${m.p}連でSSR以上（あと${Math.max(0,m.p-(D.pity[m.id]||0))}回）</div><div class=gbt><button class=btn data-a=pull data-i=${i} data-n=1>1回 💎${m.c}</button><button class="btn pri" data-a=pull data-i=${i} data-n=10>10連 💎${m.c*10}</button></div><div class=lb>10連は${RN[m.gu-1]}以上が1つ確定</div></div>`}).join('')}</div><div class=lb style="margin-top:10px">ダブった景品は「倉庫」でポイントかEXPに交換できます。</div>`}
+/* ショップ */
+const buyable=it=>!it.d&&it.src!='d'&&(it.t=='bg'||it.t=='fx'||(it.t=='ti'&&it.src=='g'));
+function feat(){const c=ITEMS.filter(i=>buyable(i)&&i.r>=2),d=Math.floor(Date.now()/864e5);return c[(d*2654435761>>>0)%c.length]}
+const price=it=>Math.round(PR[it.r-1]*(feat().id==it.id?.7:1));
+function buy(id){const it=IM[id],p=price(it);if(own(id))return;if(D.pt<p){toast('ポイントが足りません');return}D.pt-=p;D.inv[id]=1;D.st.buys=(D.st.buys||0)+1;toast('🛒 '+esc(it.n)+' を購入！');chk();sp()}
+function pgS(){const s=sub.shop,f=feat(),L=ITEMS.filter(i=>i.t==s&&buyable(i)).sort((a,b)=>a.r-b.r);
+ $('pg').innerHTML=`<div class="card fe"><b>🔥 本日の特価（30%OFF）</b><div class=fi>${tile(f)}<div><div style="font-weight:800">${esc(f.n)}</div><div class=lb>${RN[f.r-1]}・${{bg:'背景',fx:'名前の色',ti:'称号'}[f.t]}</div><button class="btn pri" data-a=buy data-id=${f.id} ${own(f.id)?'disabled':''}>${own(f.id)?'所持済み':'💎 '+price(f)+'（通常 '+PR[f.r-1]+'）'}</button></div></div></div><div style="margin-top:10px">${subs([['bg','背景'],['fx','名前の色'],['ti','称号']],s)}</div><div class=gr>${L.map(i=>`<div class=sc>${tile(i,{badge:i.id==f.id?'30%OFF':''})}<button class="btn${own(i.id)?'':' pri'}" data-a=buy data-id=${i.id} ${own(i.id)?'disabled':''}>${own(i.id)?'所持済み':'💎 '+price(i)}</button></div>`).join('')}</div><div class=lb style="margin-top:10px">カードと、ログイン・実績・レベルで貰える称号はショップに並びません。</div>`}
+/* プロフィール */
+function pin(){const n=need(D.lv);return`<div class=pin>${D.ti!='t0'?`<div class=t1>『${esc(IM[D.ti].n)}』</div>`:''}<div class="n1 nmv">${nameHTML(D.name,D.fx)}</div><div class=t1>Lv ${D.lv}　<span class=bar style="width:120px"><i style="width:${D.exp/n*100}%"></i></span></div><div class=pcs>${D.cards.map(id=>id?tile(IM[id]):'<div class=slt></div>').join('')}</div></div>`}
+function equip(id){const it=IM[id];if(it.t=='cd'){D.cards=D.cards.map(c=>c==id?null:c);D.cards[slot]=id;slot=(slot+1)%3}else D[it.t=='ti'?'ti':it.t]=id;sv();pchip();sp()}
+function pgP(){const sb=sub.prof,L=ITEMS.filter(i=>i.t==sb&&own(i.id)).sort((a,b)=>b.r-a.r),eq=id=>sb=='cd'?D.cards.includes(id):D[sb]==id;
+ $('pg').innerHTML=`<div class=pw><div><div class=card><div class=lb>名前（12文字まで）</div><input id=pn maxlength=12 value="${esc(D.name)}"></div><div class=pcard style="${bgs(IM[D.bg])};margin-top:10px">${pin()}</div></div><div>${subs([['bg','背景'],['fx','名前の色'],['ti','称号'],['cd','カード']],sb)}${sb=='cd'?`<div class=pcs2>${[0,1,2].map(i=>`<div class="slotc${slot==i?' on':''}" data-a=slot data-i=${i}>${D.cards[i]?tile(IM[D.cards[i]]):'<div class=emp>空き</div>'}${D.cards[i]?`<button class=x data-a=clr data-i=${i}>✕</button>`:''}</div>`).join('')}</div><div class=lb style="margin-bottom:8px">枠を選んでからカードをタップ</div>`:''}<div class=gr>${L.map(i=>`<div data-a=eq data-id=${i.id}>${tile(i,{sel:eq(i.id)})}</div>`).join('')}</div></div></div>`}
+/* コレクション */
+function pgC(){const s=sub.col,L=ITEMS.filter(i=>i.t==s),o=L.filter(i=>own(i.id)).length;
+ $('pg').innerHTML=`${subs(CATS,s)}<div class=lb style="margin-bottom:8px">収集率 ${o}/${L.length}（${Math.round(o/L.length*100)}%）<span class=bar style="width:200px;margin-left:8px"><i style="width:${o/L.length*100}%"></i></span></div><div class=gr>${L.slice().sort((a,b)=>a.r-b.r).map(i=>tile(i,{un:!own(i.id),badge:(D.inv[i.id]||0)>1?'×'+D.inv[i.id]:''})).join('')}</div>`}
+function detail(id){const it=IM[id],ow=own(id);$('dtp').innerHTML=`<div class=dtt>${tile(it,{un:!ow})}</div><h2 style="margin:0">${ow?esc(it.n):'？？？'}</h2><div style="color:${RC[it.r-1]};font-weight:800">${RN[it.r-1]}</div><p>${ow?(it.f||''):'まだ手に入れていません'}</p><p class=lb>入手方法：${how(it)}<br>所持数：${D.inv[id]||0}</p><button class=btn id=dok>とじる</button>`;$('dt').classList.remove('hide')}
+/* 倉庫 */
+function conv(id,m,all){const it=IM[id],ex=(D.inv[id]||0)-1;if(ex<1)return;const c=all?ex:1;D.inv[id]-=c;if(m=='pt')D.pt+=VP[it.r-1]*c;else addExp(VE[it.r-1]*c);chk();sp()}
+function pgW(){const L=ITEMS.filter(i=>(D.inv[i.id]||0)>1).sort((a,b)=>b.r-a.r);
+ if(!L.length){$('pg').innerHTML='<div class=card>ダブりはありません。ガチャで同じものが出ると、ここに溜まります。<br>溜まったらポイントかEXPに交換できます。</div>';return}
+ const tp=L.reduce((a,i)=>a+VP[i.r-1]*(D.inv[i.id]-1),0),te=L.reduce((a,i)=>a+VE[i.r-1]*(D.inv[i.id]-1),0);
+ $('pg').innerHTML=`<div class=wr><button class="btn pri" data-a=cvall data-m=pt>すべてポイントに（+${tp}）</button><button class="btn pri" data-a=cvall data-m=exp>すべてEXPに（+${te}）</button></div>${L.map(i=>{const ex=D.inv[i.id]-1;return`<div class="card wr">${tile(i)}<div><b>×${ex} ダブり</b><div class=lb>1個：💎${VP[i.r-1]} または ${VE[i.r-1]}EXP</div><div class=wb><button class=btn data-a=cv data-id=${i.id} data-m=pt data-all=0>1個→ポイント</button><button class=btn data-a=cv data-id=${i.id} data-m=exp data-all=0>1個→EXP</button><button class=btn data-a=cv data-id=${i.id} data-m=pt data-all=1>全部→ポイント</button><button class=btn data-a=cv data-id=${i.id} data-m=exp data-all=1>全部→EXP</button></div></div></div>`}).join('')}`}
+/* 実績 */
+function pgA(){const d=ACH.filter(a=>D.ach[a.id]).length;
+ $('pg').innerHTML=`<div class=lb style="margin-bottom:8px">達成 ${d}/${ACH.length}　（実績5・15・30・50個達成で称号を獲得）</div><div class=al>${ACH.map(a=>{const c=Math.min(stat(a.k),a.n),dn=D.ach[a.id];return`<div class="card ac${dn?' dn':''}"><div style="font-size:30px">${dn?'✅':'🏆'}</div><div style="flex:1"><b>${a.name}</b><span class=lb>${a.d}</span><span class=bar><i style="width:${c/a.n*100}%"></i></span><span class=lb>${c}/${a.n}　報酬 💎${a.rw}</span></div></div>`}).join('')}</div>`}
+/* イベント */
+$('pg').addEventListener('click',e=>{const b=e.target.closest('[data-a]');
+ if(b){const a=b.dataset.a,d=b.dataset;
+  if(a=='eqe'){D[{k:'ek',o:'eo',i:'ei'}[IM[d.id].cat]]=d.id;sv();preview(d.id);sp()}else if(a=='pv')preview(d.id);else if(a=='pull')pull(+d.i,+d.n);else if(a=='buy')buy(d.id);else if(a=='sub'){sub[tab]=d.v;sp()}else if(a=='eq')equip(d.id);
+  else if(a=='slot'){slot=+d.i;sp()}else if(a=='clr'){D.cards[+d.i]=null;sv();sp()}
+  else if(a=='cv')conv(d.id,d.m,+d.all);else if(a=='cvall'){ITEMS.forEach(i=>{const ex=(D.inv[i.id]||0)-1;if(ex>0){D.inv[i.id]-=ex;if(d.m=='pt')D.pt+=VP[i.r-1]*ex;else addExp(VE[i.r-1]*ex)}});chk();sp()}
+  return}
+ const t=e.target.closest('.it');if(t&&tab=='col')detail(t.dataset.id)});
+$('pg').addEventListener('input',e=>{if(e.target.id=='pn'){D.name=e.target.value.slice(0,12)||'ゲスト';sv();const m=document.querySelector('.nmv');if(m)m.innerHTML=nameHTML(D.name,D.fx);pchip()}});
+$('htabs').onclick=e=>{const b=e.target.closest('.tab');if(b){tab=b.dataset.t;sp()}};
+$('nav').onclick=e=>{const b=e.target.closest('.nb');if(b)openHub(b.dataset.t)};
+$('pchip').onclick=()=>openHub('prof');$('hBack').onclick=()=>show('home');
+$('dt').onclick=e=>{if(e.target==$('dt')||e.target.id=='dok')$('dt').classList.add('hide')};
+let ms=+(()=>{try{return localStorage.getItem('skm2')}catch(e){return 0}})()||44;
+const zs=d=>{ms=Math.max(16,Math.min(120,ms+d));$('S').style.fontSize=ms+'px';try{localStorage.setItem('skm2',ms)}catch(e){}};
+$('S').style.fontSize=ms+'px';$('zm').onclick=()=>zs(-6);$('zp').onclick=()=>zs(6);
+$('intro').onclick=introEnd;
+$('set').onclick=e=>{if(e.target==$('set'))$('set').classList.add('hide')};
+$('res').onclick=e=>{if(e.target==$('res')){$('res').classList.add('hide');show('home')}};
+/* ===== 追加機能 ===== */
+function fixUI(){if(!itf)$('intro').classList.add('hide');$('fx').className='';document.querySelectorAll('.cf,.rp,.sp,.fl2').forEach(e=>e.remove());document.body.classList.remove('quake')}
+window.addEventListener('error',()=>{try{fixUI()}catch(e){}});window.addEventListener('unhandledrejection',()=>{try{fixUI()}catch(e){}});
+setInterval(()=>{if(!itf&&!$('intro').classList.contains('hide'))$('intro').classList.add('hide')},1500);
+let _ue;function undoToast(e){_ue=e;toast('消しました <button class="btn" onclick="UNDO(_ue);draw();this.closest(\'.tt\').remove()">↶ 元に戻す</button>')}
+{const sp=document.createElement('div');sp.id='sp';sp.className='card m';$('Rt').insertBefore(sp,$('sc'));
+ $('zx').onclick=()=>{$('Rt').classList.toggle('xp');$('sp').innerHTML=$('pm').innerHTML};}
+/* 演出 */
+function spray(x,y,ic,n,sp,du){for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=ic;s.className='sp';const a=Math.random()*6.283,d=sp*(.4+Math.random()*.6);s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;--du:${du}s`;document.body.appendChild(s);setTimeout(()=>s.remove(),du*1000+50)}}
+function flash(c,t){const f=document.createElement('div');f.className='fl2';f.style.background=c;f.style.animationDuration=t+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),t*1000+50)}
+function keyFx(x,y,id){const m=IM[id];if(!m||m.d)return;const r=m.r;spray(x,y,m.ic,[0,4,8,14,22,34][r],[0,40,70,100,150,220][r],.7);if(r>=4)flash(r==5?'#ffe06655':'#ffffff33',.25)}
+function okFx(id){const m=IM[id];if(!m||m.d)return;const r=m.r,n=[0,16,40,60,90,140][r];for(let i=0;i<n;i++){const s=document.createElement('span');s.className='cf';s.textContent=m.ic;s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';s.style.fontSize=(20+Math.random()*24)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),2800)}if(r>=4)flash(r==5?'#ffffffaa':'#ffd43b66',.5);if(r==5){document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),700)}}
+function preview(id){const m=IM[id],cx=innerWidth/2,cy=innerHeight/2;if(m.cat=='k'){if(m.d){rip(cx,cy);spray(cx,cy,'💧',5,50,.6)}else keyFx(cx,cy,id)}else if(m.cat=='o'){boom();if(!m.d)okFx(id)}else{const I=$('intro'),T=$('itx');I.classList.remove('hide');T.className='';void T.offsetWidth;T.className='pp';T.dataset.v=id;T.textContent='GO!';setTimeout(()=>{if(!itf)I.classList.add('hide')},1100)}}
+function pgE(){$('pg').innerHTML=[['k','打鍵エフェクト','ek'],['o','正解エフェクト','eo'],['i','出題エフェクト','ei']].map(([c,l,key])=>`<div class=card style="margin-bottom:10px"><b>${l}</b> <button class=btn data-a=pv data-id=${D[key]}>▶ ためす</button><div class=lb>タップで装備（ガチャで増えるよ）</div><div class=gr>${ITEMS.filter(i=>i.t=='ef'&&i.cat==c&&own(i.id)).sort((a,b)=>b.r-a.r).map(i=>tile(i,{sel:D[key]==i.id,badge:D[key]==i.id?'装備中':''}).replace('<div class="it','<div data-a=eqe data-id='+i.id+' class="it')).join('')}</div></div>`).join('')}
+/* ===== マルチプレイ ===== */
+const sf=p=>({n:String(p.n||'ゲスト').slice(0,12),fx:IM[p.fx]&&IM[p.fx].t=='fx'?p.fx:'f0',ti:IM[p.ti]&&IM[p.ti].t=='ti'?p.ti:'t0',bg:IM[p.bg]&&IM[p.bg].t=='bg'?p.bg:'b0',lv:Math.min(99,+p.lv||1),u:typeof p.u=='string'?p.u.slice(0,80):null,c:(Array.isArray(p.c)?p.c:[]).filter(i=>IM[i]&&IM[i].t=='cd').slice(0,3)});
+const prof=()=>({n:D.name,fx:D.fx,ti:D.ti,bg:D.bg,lv:D.lv,u:ME.uid,c:(D.cards||[]).filter(Boolean)});
+const syncP=()=>{try{LBY&&LBY.presence({p:prof()});MP&&MP.r.presence({p:prof()})}catch(e){}};
+/* ===== マルチプレイ通信（公開MQTTブローカー経由・3か所に同時接続） ===== */
+const SKNET=(function(){
+ const PFX='sk-integral-v1',BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+ const OKID=/^[a-z0-9]{6,24}$/,CH36='abcdefghijklmnopqrstuvwxyz0123456789',rooms=new Set();
+ const rid=n=>{let s='';for(let i=0;i<n;i++)s+=CH36[Math.floor(Math.random()*36)];return s};
+ let libP=null;
+ function loadLib(){if(window.mqtt)return Promise.resolve(window.mqtt);if(libP)return libP;
+  const us=['https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js','https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js'];
+  libP=new Promise((res,rej)=>{let i=0;const nx=()=>{if(window.mqtt)return res(window.mqtt);if(i>=us.length){libP=null;return rej(new Error('lib'))}
+   const s=document.createElement('script');s.src=us[i++];s.onload=()=>window.mqtt?res(window.mqtt):nx();s.onerror=nx;document.head.appendChild(s)};nx()});return libP}
+ class Room{
+  constructor(name){this.name=name;this.me=Date.now().toString(36)+rid(5);this.pres={};this.pm=new Map();this.cbs=[];this.hs={};this.seen=new Set();this.cl=[];this.dead=false;
+   this.pt=PFX+'/'+name+'/p/';this.et=PFX+'/'+name+'/e'}
+  open(){return loadLib().then(mqtt=>new Promise((res,rej)=>{let done=false;
+    const fin=ok=>{if(done)return;done=true;clearTimeout(to);if(ok)res(this);else{this.leave();rej(new Error('connect'))}};
+    const to=setTimeout(()=>fin(false),9000);
+    BROKERS.forEach((url,bi)=>{let c;try{c=mqtt.connect(url,{clientId:'sk'+rid(14),clean:true,keepalive:30,connectTimeout:6000,reconnectPeriod:4000,will:{topic:this.pt+this.me,payload:'',qos:0,retain:true}})}catch(e){return}
+     const st={c,ok:false};this.cl.push(st);
+     c.on('connect',()=>{st.ok=true;c.subscribe([this.pt+'+',this.et],{qos:0},()=>{this._one(st);fin(true)})});
+     c.on('close',()=>{st.ok=false});c.on('error',()=>{});
+     c.on('message',(t,p)=>this._msg(bi,t,String(p)))});
+    if(!this.cl.length)fin(false);
+    this.hb=setInterval(()=>this.beat(),15000);rooms.add(this)}))}
+  join(n){return new Room(n).open()}
+  _one(st){try{st.c.publish(this.pt+this.me,JSON.stringify({t:Date.now(),d:this.pres}),{retain:true,qos:0})}catch(e){}}
+  beat(){if(this.dead)return;this.cl.forEach(st=>st.ok&&this._one(st));const now=Date.now();[...this.pm.values()].forEach(p=>{if(now-p.seen>50000)this._drop(p.peer)})}
+  _fire(j,l){this.cbs.forEach(f=>{try{f({joined:j,left:l})}catch(e){console.error(e)}})}
+  _drop(id){const p=this.pm.get(id);if(!p)return;this.pm.delete(id);this._fire([],[p])}
+  _msg(bi,topic,s){
+   if(topic===this.et){let m;try{m=JSON.parse(s)}catch(e){return}
+    if(!m||typeof m.i!=='string'||m.i.length>30||this.seen.has(m.i))return;
+    this.seen.add(m.i);if(this.seen.size>600){const it=this.seen.values();for(let k=0;k<200;k++)this.seen.delete(it.next().value)}
+    if(typeof m.f!=='string'||!OKID.test(m.f)||typeof m.y!=='string'||m.y.length>24)return;
+    const h=this.hs[m.y];if(h)h.forEach(f=>{try{f({isMe:m.f===this.me,peer:m.f,data:m.d})}catch(e){console.error(e)}});return}
+   if(topic.indexOf(this.pt)!==0)return;const id=topic.slice(this.pt.length);if(!OKID.test(id)||id===this.me)return;
+   let pr=this.pm.get(id);
+   if(!s){if(pr){pr.by[bi]=null;if(!pr.by.some(x=>x))this._drop(id)}return}
+   let m;try{m=JSON.parse(s)}catch(e){return}if(!m||typeof m.d!=='object'||m.d===null||Array.isArray(m.d))return;
+   if(Math.abs(Date.now()-(+m.t||0))>90000)return;
+   const j=JSON.stringify(m.d);
+   if(!pr){pr={peer:id,isMe:false,presence:m.d,by:[],seen:Date.now(),j};pr.by[bi]=m.d;this.pm.set(id,pr);this._fire([pr],[])}
+   else{pr.by[bi]=m.d;pr.seen=Date.now();if(pr.j!==j){pr.j=j;pr.presence=m.d;this._fire([],[])}}}
+  peers(){return[{peer:this.me,isMe:true,presence:this.pres},...this.pm.values()]}
+  presence(o){Object.assign(this.pres,o);if(JSON.stringify(this.pres).length>4000)return;clearTimeout(this.pt2);this.pt2=setTimeout(()=>this.cl.forEach(st=>st.ok&&this._one(st)),60)}
+  onPeers(f){this.cbs.push(f)}
+  on(y,f){(this.hs[y]=this.hs[y]||[]).push(f)}
+  emit(y,d){const s=JSON.stringify({f:this.me,i:rid(12),y,d,t:Date.now()});let ok=false;this.cl.forEach(st=>{if(st.ok){try{st.c.publish(this.et,s,{qos:0});ok=true}catch(e){}}});return ok}
+  leave(){if(this.dead)return;this.dead=true;clearInterval(this.hb);clearTimeout(this.pt2);rooms.delete(this);
+   this.cl.forEach(st=>{try{if(st.ok)st.c.publish(this.pt+this.me,'',{retain:true,qos:0});setTimeout(()=>{try{st.c.end(true)}catch(e){}},250)}catch(e){}})}
+ }
+ try{document.addEventListener('visibilitychange',()=>{if(!document.hidden)rooms.forEach(r=>r.beat())});window.addEventListener('pagehide',()=>rooms.forEach(r=>r.leave()))}catch(e){}
+ return{open:n=>new Room(n).open(),rid};
+})();
+
+const NET={st:'idle'};
+try{ME.uid=localStorage.getItem('skuid');if(!ME.uid){ME.uid='u'+SKNET.rid(12);localStorage.setItem('skuid',ME.uid)}}catch(e){ME.uid='u'+SKNET.rid(12)}
+function netUI(){if(!$('mp').classList.contains('hide')&&!MP)mpRender()}
+function netUp(){if(NET.st=='connecting'||NET.st=='ok')return;NET.st='connecting';netUI();
+ SKNET.open('lobby').then(r=>{RM=r;LBY=r;NET.st='ok';r.presence({p:prof(),rm:''});r.onPeers(()=>mpList());netUI()}).catch(()=>{NET.st='fail';netUI()})}
+const netLine=()=>NET.st=='ok'?'🟢 接続OK':NET.st=='connecting'?'🔄 接続中…':'⚠ 接続できませんでした <button class="btn" data-a2="rt" style="padding:4px 10px;font-size:14px">再接続</button>';
+
+const clnS=x=>String(x).replace(/[<>&"']/g,'');
+function clnL(l,d=0){if(!Array.isArray(l)||d>8)return[];return l.slice(0,200).map(x=>{if(typeof x=='string')return clnS(x).slice(0,4);if(x&&['frac','sup','sqrt','abs','log','nroot'].includes(x.t)){const o={t:x.t,a:clnL(x.a,d+1)};if(x.t=='frac'||x.t=='log'||x.t=='nroot'){o.b=clnL(x.b,d+1);o.o=['b','a']}return o}return''})}
+function clnP(p){if(!Array.isArray(p)||p.length<6)return null;try{parse(String(p[1]));parse(String(p[2]))}catch(e){return null}return[Math.min(5,Math.max(1,p[0]|0)),String(p[1]),String(p[2]),Math.min(7,Math.max(0,p[3]|0)),clnS(p[4]),clnS(p[5]),p[6]&&DSP[p[6]]?p[6]:'']}
+const isHost=()=>{if(!MP)return false;const ps=MP.r.peers().slice().sort((a,b)=>a.peer<b.peer?-1:1);return!!ps.length&&ps[0].isMe};
+const hostPeer=pe=>{const ps=MP.r.peers().slice().sort((a,b)=>a.peer<b.peer?-1:1);return!!ps.length&&ps[0].peer==pe};
+function mpMode(){const h=MP.r.peers().find(x=>x.presence.m);if(h){MP.mode=h.presence.m=='battle'?'battle':'coop';MP.lv=+h.presence.l||0;MP.dif=DIFFS[h.presence.d]?h.presence.d:''}}
+const nameOf=pe=>{if(pe=='me')return D.name;const x=MP.r.peers().find(x=>x.peer==pe);return x?sf(x.presence.p||{}).n:'?'};
+function mpSb(){if(MP.mode=='battle'){const ps=[['me',D.name]].concat(MP.r.peers().filter(x=>!x.isMe).map(x=>[x.peer,nameOf(x.peer)]));return ps.map(([k,nm])=>{const v=MP.sc[k]||0;return`<span class=lb style="display:inline-flex;align-items:center;gap:4px">${esc(nm)}<span style="display:inline-block;width:46px;height:8px;border-radius:4px;background:var(--ky);overflow:hidden"><span style="display:block;height:100%;width:${v*10}%;background:var(--ok)"></span></span><b>${v}</b>/10</span>`}).join('　')}
+ return Object.entries(MP.sc).map(([k,v])=>`<span class=lb>${esc(nameOf(k))} <b>${v}</b></span>`).join('　')}
+async function mpJoin(code,o){if(!RM){toast(NET.st=='connecting'?'接続中です。少し待ってね':'接続できません。再接続を押してね');if(NET.st!='connecting'){NET.st='idle';netUp()}return}
+ try{const r=await RM.join('sk'+code);MP={code,r,host:!!o.host,mode:o.mode||'',lv:o.lv||0,dif:DIFFS[o.dif]?o.dif:'',sc:{},memo:{},view:'',lock:0,lastId:0};
+  r.presence({p:prof(),h:o.host?1:0,m:o.mode||'',l:o.lv||0,d:DIFFS[o.dif]?o.dif:''});RM.presence({rm:code});
+  r.onPeers(c=>{if(!MP||MP.r!==r)return;if(mode=='mp')mpTabs();if(!$('mp').classList.contains('hide'))mpRender();else mpList();if(mode=='mp'&&MP.mode=='battle')dots();if(mode=='mp'&&MP.cur&&c.joined.some(x=>!x.isMe)){if(MP.mode=='battle'){if(!MP.winner){r.emit('prog',{c:MP.sc.me||0});if(isHost()&&MP.startMsg)r.emit('start',MP.startMsg)}}else if(isHost())r.emit('prob',{id:MP.lastId,pr:MP.cur})}});
+  r.on('chat',m=>{if(m.isMe)return;const d=m.data||{};chatAdd(clnS(d.n||'?').slice(0,12),clnS(d.t||'').slice(0,80))});
+  r.on('start',m=>{if(m.isMe||!hostPeer(m.peer))return;const d=m.data||{};if(d.id==MP.lastId)return;const bt=d.mode=='battle';let p,set=null;if(bt){set=(Array.isArray(d.set)?d.set:[]).slice(0,10).map(clnP);if(set.length<10||set.some(x=>!x))return;p=set[0]}else{p=clnP(d.pr);if(!p)return}MP.lastId=d.id;MP.mode=bt?'battle':'coop';MP.lv=d.lv|0;MP.dif=DIFFS[d.dif]?d.dif:'';MP.set=set;MP.startMsg=bt?d:null;mpStart(p)});
+  r.on('prob',m=>{if(m.isMe||!hostPeer(m.peer))return;const d=m.data||{},p=clnP(d.pr);if(!p||d.id==MP.lastId)return;MP.lastId=d.id;MP.cur=p;if(mode!='mp'||$('game').classList.contains('hide')){mpMode();mpStart(p)}else next(p)});
+  r.on('memo',m=>{if(m.isMe||!MP||MP.mode!='coop')return;MP.memo[m.peer]={L:clnL(m.data&&m.data.L).map(x=>Array.isArray(x)?x:[])};if(MP.view==m.peer)mpTabs()});
+  r.on('fin',m=>{if(m.isMe||!hostPeer(m.peer)||mode!='mp')return;mpFin()});
+  r.on('wrong',m=>{if(!m.isMe)toast('😖 '+esc(nameOf(m.peer))+' がミス！')});
+  r.on('prog',m=>{if(m.isMe||!MP||MP.mode!='battle')return;MP.sc[m.peer]=Math.max(0,Math.min(10,(m.data&&m.data.c)|0));if(mode=='mp')dots()});
+  r.on('win',m=>{if(m.isMe||!MP||MP.mode!='battle'||mode!='mp')return;const t=+(m.data&&m.data.t)||Date.now();if(!MP.winner||t<MP.winner.t){MP.winner={peer:m.peer,t};MP.sc[m.peer]=10;mpBFin()}});
+  r.on('solved',m=>{if(m.isMe||mode!='mp'||done||MP.mode=='battle')return;MP.sc[m.peer]=(MP.sc[m.peer]||0)+1;done=1;rev=1;hs();$('go').disabled=false;$('go').textContent='次の問題 ▶';msg(nameOf(m.peer)+(MP.mode=='coop'?' が解いた！':' が先に正解！'),MP.mode=='coop');dots();setTimeout(()=>{if(isHost())mpNext()},4000)});
+  $('chb').classList.remove('hide');mpRender()}catch(e){toast('参加できませんでした')}}
+function mpLeave(){if(MP){try{MP.r.leave()}catch(e){}MP=null;try{RM&&RM.presence({rm:''})}catch(e){}}$('chb').classList.add('hide');$('cht').classList.add('hide');mpTabs()}
+function mpStart(p){clearTimeout(MP.at);clearInterval(MP.ti);MP.mine=MP.set?MP.set.slice():null;MP.winner=null;MP.gave=0;MP.bd=0;$('res').classList.add('hide');MP.cur=p;mode='mp';lv=MP.lv;n=0;score=0;combo=0;hist=[];pts=[];MP.sc={};MP.lock=0;document.body.classList.toggle('chaos',MP.dif=='chaos');show('game');A.rs();S.rs();clrProb();draw();$('mp').classList.add('hide');if(MP.dif)modeFx(MP.dif,()=>intro(()=>next(p)));else intro(()=>next(p))}
+function hostStart(){let p,d;
+ if(MP.mode=='battle'){const seq=MP.dif?DIFFS[MP.dif].seq:Array(10).fill(MP.lv);MP.set=seq.map(l=>pick(l));p=MP.set[0];d={id:Math.random(),mode:'battle',lv:MP.lv,dif:MP.dif,set:MP.set};MP.startMsg=d}
+ else{MP.set=null;MP.startMsg=null;p=pick(MP.dif?DIFFS[MP.dif].seq[0]:MP.lv);d={id:Math.random(),mode:MP.mode,lv:MP.lv,dif:MP.dif,pr:p}}
+ MP.lastId=d.id;MP.r.emit('start',d);mpStart(p)}
+function mpFin(){clearInterval(MP.ti);const tm=Date.now()-tStart;$('rk').textContent='🏁';$('rs').innerHTML=`<div>${MP.dif?DIFFS[MP.dif].n+' ':''}終了！</div><div style="margin-top:8px">${mpSb()||'—'}</div><div style="margin-top:6px">⏱ ${fmtT(tm)}</div>`;$('rAgain').textContent='ロビーへ';$('res').classList.remove('hide');boom()}
+function mpNext(){if(!MP||!isHost())return;if(MP.dif&&n>=10){MP.r.emit('fin',{});mpFin();return}const p=pick(MP.dif?DIFFS[MP.dif].seq[n]:MP.lv),d={id:Math.random(),pr:p};MP.cur=p;MP.lastId=d.id;MP.r.emit('prob',d);next(p)}
+function mpBNext(){if(!MP||MP.mode!='battle'||MP.winner||!done)return;clearTimeout(MP.at);const c=MP.sc.me||0;if(c>=10)return;
+ if(MP.gave){MP.gave=0;MP.mine[c]=pick(MP.dif?DIFFS[MP.dif].seq[c]:MP.lv)}
+ MP.cur=MP.mine[c];next(MP.mine[c])}
+function mpBFin(){if(!MP||mode!='mp'||!MP.winner)return;clearInterval(MP.ti);clearTimeout(MP.at);const w=MP.winner,me=w.peer=='me';
+ const rows=[['me',D.name]].concat(MP.r.peers().filter(x=>!x.isMe).map(x=>[x.peer,nameOf(x.peer)])).map(([k,nm])=>[nm,k=='me'?(MP.sc.me||0):(MP.sc[k]||0),k==w.peer]).sort((a,b)=>b[1]-a[1]);
+ $('rk').textContent=me?'🏆':'🏁';
+ $('rs').innerHTML=`<div>${me?'あなたの勝ち！':esc(nameOf(w.peer))+' の勝ち！'}</div><div style="margin-top:8px;font-size:18px">${rows.map(r=>`<div>${r[2]?'👑 ':''}${esc(r[0])}　<b>${r[1]}</b>/10問</div>`).join('')}</div><div style="margin-top:6px">${me?'⏱ '+fmtT(w.t-tStart):'あなたは '+(MP.sc.me||0)+'/10問'}</div>`;
+ $('rAgain').textContent='ロビーへ';$('res').classList.remove('hide');if(me&&!MP.bd){MP.bd=1;boom()}}
+function mpSolved(){if(MP.mode=='battle'){const c=MP.sc.me=(MP.sc.me||0)+1;MP.r.emit('prog',{c});dots();
+  if(c>=10){MP.winner={peer:'me',t:Date.now()};MP.r.emit('win',{t:MP.winner.t});setTimeout(mpBFin,900);return}
+  $('go').textContent='次の問題 ▶';MP.at=setTimeout(mpBNext,1400);return}
+ MP.sc.me=(MP.sc.me||0)+1;MP.r.emit('solved',{});dots();setTimeout(()=>{if(isHost())mpNext()},4000)}
+function lockout(){MP.r.emit('wrong',{});MP.lock=Date.now()+(cur.s*3+2)*1000;clearInterval(MP.ti);const g=$('go');MP.ti=setInterval(()=>{const s=Math.ceil((MP.lock-Date.now())/1000);if(s<=0||done){clearInterval(MP.ti);g.disabled=false;if(!done)g.textContent='判定';return}g.disabled=true;g.textContent='🔒'+s},200)}
+let mmt;function mpMemo(){if(mode!='mp'||!MP||MP.mode!='coop')return;clearTimeout(mmt);mmt=setTimeout(()=>{try{MP&&MP.r.emit('memo',{L:S.L})}catch(e){}},300)}
+{const t=document.createElement('div');t.id='mt';t.className='sub hide';$('S').before(t);const v=document.createElement('div');v.id='V';v.className='m hide';$('S').after(v);V=new Ed(v,1);
+ t.onclick=e=>{const b=e.target.closest('[data-v]');if(b){MP.view=b.dataset.v;mpTabs()}}}
+function mpTabs(){const t=$('mt');if(!(MP&&MP.mode=='coop'&&mode=='mp')){t.classList.add('hide');$('V').classList.add('hide');$('S').classList.remove('hide');return}
+ t.classList.remove('hide');const ps=MP.r.peers().filter(x=>!x.isMe);t.innerHTML='<button class="chip'+(MP.view?'':' on')+'" data-v="">自分</button>'+ps.map(x=>'<button class="chip'+(MP.view==x.peer?' on':'')+'" data-v="'+esc(x.peer)+'">'+esc(sf(x.presence.p||{}).n)+'</button>').join('');
+ const v=MP.view&&MP.memo[MP.view];$('S').classList.toggle('hide',!!v);$('V').classList.toggle('hide',!v);if(v){$('V').style.fontSize=ms+'px';V.L=v.L;V.li=0;V.p=[];V.i=0;V.R()}}
+/* チャット */
+function chatAdd(n,t){const d=document.createElement('div'),b=document.createElement('b');b.textContent=n+'：';d.append(b,document.createTextNode(t));$('chl').appendChild(d);$('chl').scrollTop=1e9}
+$('chb').onclick=()=>$('cht').classList.toggle('hide');
+$('chs').onclick=()=>{const v=$('chx').value.trim().slice(0,80);if(!v||!MP)return;MP.r.emit('chat',{n:D.name,t:v});chatAdd(D.name,v);$('chx').value=''};
+$('chx').onkeydown=e=>{if(e.key=='Enter')$('chs').onclick()};
+/* ロビー画面 */
+$('bMP').onclick=()=>{$('mp').classList.remove('hide');if(NET.st=='fail'||NET.st=='idle')netUp();syncP();mpRender()};
+function prow(x){const p=sf(x.presence.p||{}),fr=D.fr.some(f=>f.u&&f.u==p.u),rm=String(x.presence.rm||'').replace(/\D/g,'').slice(0,4);
+ return`<div class=pcard style="${bgs(IM[p.bg])};display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap;padding:8px"><div class=pin style="flex:1;min-width:150px">${p.ti!='t0'?`<div class=t1>『${esc(IM[p.ti].n)}』</div>`:''}<div class=n1>${nameHTML(p.n,p.fx)}</div><div class=t1>Lv${p.lv}${x.isMe?' (あなた)':''}${rm?' 🚪'+rm:''}　${p.c.map(i=>'<b>'+esc(IM[i].s)+'</b>').join(' ')}</div></div>${x.isMe||!p.u?'':fr?'<span class=pin>✓フレンド</span>':`<button class=btn data-a2=fa data-pe="${esc(x.peer)}">＋フレンド</button>`}${rm&&!MP&&!x.isMe?`<button class="btn pri" data-a2=jn data-c="${rm}">参加</button>`:''}</div>`}
+function mpList(){const e=$('mpl');if(!e)return;if(MP){e.innerHTML=MP.r.peers().map(prow).join('')||'<div class=lb>まだ誰もいません</div>';mpMode();return}
+ const ps=LBY?LBY.peers().filter(x=>!x.isMe&&x.presence.p):[];
+ e.innerHTML=`<div class=card><b>👫 フレンド</b>${D.fr.map(f=>{const o=ps.find(x=>x.presence.p.u==f.u),rm=o?String(o.presence.rm||'').replace(/\D/g,'').slice(0,4):'';return`<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><span style="flex:1">${o?'🟢':'⚪'} ${esc(f.n)}${rm?' 🚪'+rm:''}</span>${rm?`<button class="btn pri" data-a2=jn data-c="${rm}">参加</button>`:''}<button class=btn data-a2=fd data-u="${esc(f.u)}">解除</button></div>`}).join('')||'<div class=lb>まだいません。下のオンラインの人から追加できるよ</div>'}</div><div class=card style="margin-top:8px"><b>🟢 オンライン</b>${ps.map(prow).join('')||'<div class=lb>今はほかに誰もいません</div>'}</div>`}
+const difOpts=()=>'<option value="">自由プレイ（★を選ぶ）</option>'+DKEYS.filter(k=>k!='chaos'||chaosOK()).map(k=>`<option value="${k}">${DIFFS[k].n}（10問・${DIFFS[k].sub}）</option>`).join('');
+function mpRender(){const P=$('mpp');if(!MP){P.innerHTML=`<h2>👥 マルチプレイ</h2><div class=lb>${netLine()}</div><div class=card style="margin:8px 0"><b>⚡ すぐ参加（飛び入りOK・途中からでも入れる）</b> <button class="btn pri" data-a2=op data-c=0001 data-m=coop>🤝 協力オープン</button> <button class="btn pri" data-a2=op data-c=0002 data-m=battle>⚔️ 対戦オープン</button></div><div class=card style="margin:8px 0"><b>ルーム作成</b> <select id=mdf style="font-size:16px;padding:6px">${difOpts()}</select> <select id=mlv style="font-size:16px;padding:6px">${[0,1,2,3,4,5].map(l=>`<option value=${l}>${l?'★'+l:'ミックス'}</option>`).join('')}</select> <button class="btn pri" data-a2=cr data-m=coop>🤝 協力</button> <button class="btn pri" data-a2=cr data-m=battle>⚔️ 対戦</button></div><div class=card style="margin:8px 0"><b>コードで参加</b> <input id=mcd maxlength=4 inputmode=numeric style="width:90px;font-size:18px;padding:6px"> <button class="btn pri" data-a2=jn>参加</button></div><div id=mpl></div><div style="text-align:right;margin-top:12px"><button class=btn data-a2=close>閉じる</button></div>`}
+ else P.innerHTML=`<h2>🚪 ルーム ${MP.code}</h2><div class=lb>${MP.mode=='battle'?'⚔️ 対戦（それぞれ自分の10問を解いて、先に10問クリアした人の勝ち・ミスは待ち時間）':'🤝 協力（途中式を見せ合える・チャット可）'}　${MP.dif?DIFFS[MP.dif].n+'（10問）':MP.lv?'★'+MP.lv:'ミックス'}　友達にコードを教えるか、フレンドは「参加」ボタンから入れるよ</div><div id=mpl></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">${isHost()?'<button class="btn pri" data-a2=st>▶ スタート</button>':'<span class=lb style="align-self:center">ホストの開始を待っています…</span>'}<button class=btn data-a2=lv>退出</button></div>`;
+ mpList()}
+$('mpp').addEventListener('click',async e=>{const b=e.target.closest('[data-a2]');if(!b)return;const a=b.dataset.a2,find=pe=>[...(MP?MP.r.peers():[]),...(LBY?LBY.peers():[])].find(x=>x.peer==pe);
+ if(a=='rt'){NET.st='idle';netUp()}
+ else if(a=='close')$('mp').classList.add('hide');
+ else if(a=='cr')await mpJoin(String(1000+Math.floor(Math.random()*9000)),{host:1,mode:b.dataset.m,lv:+$('mlv').value,dif:$('mdf').value});
+ else if(a=='jn'){const c=b.dataset.c||$('mcd').value;if(/^\d{4}$/.test(c))await mpJoin(c,{});else toast('4桁のコードを入れてね')}
+ else if(a=='op')await mpJoin(b.dataset.c,{mode:b.dataset.m,lv:0});
+ else if(a=='st'&&isHost())hostStart();
+ else if(a=='lv'){mpLeave();mpRender()}
+ else if(a=='fa'){const x=find(b.dataset.pe);if(x){const p=sf(x.presence.p||{});if(p.u&&!D.fr.some(f=>f.u==p.u)){D.fr.push({u:p.u,n:p.n});sv();toast('👫 '+esc(p.n)+' をフレンドに追加！');mpList()}}}
+ else if(a=='fd'){D.fr=D.fr.filter(f=>f.u!=b.dataset.u);sv();mpList()}
+ else if(a=='pf'){const x=find(b.dataset.pe);if(x){const p=sf(x.presence.p||{});$('dtp').innerHTML=`<div class=pcard style="${bgs(IM[p.bg])}"><div class=pin>${p.ti!='t0'?`<div class=t1>『${esc(IM[p.ti].n)}』</div>`:''}<div class=n1>${nameHTML(p.n,p.fx)}</div><div class=t1>Lv ${p.lv}</div></div></div><button class="btn pri" id=dok style="margin-top:12px">閉じる</button>`;$('dt').classList.remove('hide')}}});
+
+const RT=s=>`<span class=rt>${SQ}<span class=rd>${s}</span></span>`;
+const DSP={nest:RT('<i>x</i>+'+RT('<i>x</i>+'+RT('<i>x</i>+⋯'))),nest2:RT('<i>x</i>·'+RT('<i>x</i>·'+RT('<i>x</i>·⋯')))};
+const Q5=[
+[5,'(1+sqrt(1+4*x))/2','2/3*((1+sqrt(1+4*x))/2)^3-((1+sqrt(1+4*x))/2)^2/2',2,'y = √(x+y) と置くと y² = x+y。x を y で表そう。','x = y²−y、dx = (2y−1)dy。∫y(2y−1)dy を計算','nest'],
+[5,'x','x^2/2',0,'y = √(x·y) と置くと…？','y² = xy より y = x。ただの x の積分！','nest2'],
+[5,'sin(x)/(sin(x)+cos(x))','x/2-ln(abs(sin(x)+cos(x)))/2',1,'分子を {sin(x)+cos(x)} と {cos(x)-sin(x)} で表せないかな。','sin = ½(sin+cos) − ½(cos−sin)。後者は f′/f の形'],
+[5,'1/(1+sin(x))','tan(x)-1/cos(x)',1,'分子分母に (1−sin x) をかけよう。','(1−sin x)/cos²x = 1/cos²x − sin x/cos²x'],
+[5,'sqrt(1+cos(x))','2*sqrt(2)*sin(x/2)',1,'1+cos x = 2cos²(x/2)。','√(2cos²(x/2)) = √2·cos(x/2)'],
+[5,'x/(1+cos(x))','x*tan(x/2)+2*ln(abs(cos(x/2)))',3,'1+cos x = 2cos²(x/2) と見て部分積分。','1/(2cos²(x/2)) の積分は tan(x/2)'],
+[5,'ln(x+sqrt(x^2+1))','x*ln(x+sqrt(x^2+1))-sqrt(x^2+1)',3,'1·ln(…) と見て部分積分。','{ln(x+sqrt(x^2+1))} の微分は 1/√(x²+1)'],
+[5,'e^x*(1/x-1/x^2)','e^x/x',1,'(eˣ·f)′ = eˣ(f+f′) の形。','f = 1/x なら f′ = −1/x²'],
+[5,'(ln(x)-1)/ln(x)^2','x/ln(x)',1,'{x/ln(x)} を微分してみよう。','商の微分で (ln x − 1)/ln²x'],
+[5,'1/(sqrt(x)+sqrt(x+1))','2/3*((x+1)^(3/2)-x^(3/2))',4,'分母を有理化しよう（√(x+1)−√x をかける）。','分母は (x+1)−x = 1 になる'],
+[5,'x^2/(x*sin(x)+cos(x))^2','(sin(x)-x*cos(x))/(x*sin(x)+cos(x))',3,'商の微分 (N/D)′ の形を逆算。D = x sin x + cos x。','D′ = x cos x。N = sin x − x cos x を試す'],
+[5,'1/(1+e^x)','x-ln(1+e^x)',2,'分子を (1+eˣ) − eˣ と分ける。','∫1dx − ∫eˣ/(1+eˣ)dx']];
+
+login();chk();
+ap();home();netUp();
+</script></body></html>
